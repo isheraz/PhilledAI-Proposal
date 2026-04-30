@@ -1,0 +1,3985 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philled AI — Architecture & Product Plan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #fff;
+      color: #111;
+      line-height: 1.65;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 1.5rem 0 .5rem;
+    }
+
+    h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #555;
+      margin: .75rem 0 .25rem;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.65;
+      margin-bottom: .85rem;
+    }
+
+    ul,
+    ol {
+      font-size: 14px;
+      padding-left: 1.25rem;
+      margin-bottom: .75rem;
+    }
+
+    li {
+      margin-bottom: .25rem;
+    }
+
+    pre,
+    code {
+      font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+    }
+
+    pre {
+      font-size: 12px;
+      background: #f7f6f3;
+      border: 1px solid #e8e6e0;
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      margin: .75rem 0;
+      line-height: 1.6;
+      color: #2d2b28;
+    }
+
+    code {
+      font-size: 12px;
+      background: #f0ede8;
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: #2d2b28;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: .75rem 0;
+    }
+
+    th {
+      padding: 8px 12px;
+      border-bottom: 1.5px solid #e0ddd6;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: #666;
+      text-align: left;
+    }
+
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #f0ede8;
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e8e6e0;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: .75rem 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: .75rem 0;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: .75rem 0;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-green {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .badge-amber {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-red {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .badge-gray {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .badge-purple {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    .section {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid #f0ede8;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-meta {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+
+    .alert {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: .75rem 0;
+      font-size: 13px;
+      border-left: 3px solid;
+    }
+
+    .alert-info {
+      background: #eff6ff;
+      color: #1e40af;
+      border-color: #3b82f6;
+    }
+
+    .alert-warn {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .alert-green {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #10b981;
+    }
+
+    .pricing-card {
+      border: 1px solid #e8e6e0;
+      border-radius: 14px;
+      padding: 20px;
+      background: #fff;
+    }
+
+    .pricing-card.featured {
+      border: 2px solid #3b82f6;
+    }
+
+    .price-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .price-amount {
+      font-size: 28px;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .price-period {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: .75rem 0 0;
+    }
+
+    .feature-list li {
+      font-size: 13px;
+      padding: 4px 0;
+      color: #444;
+      border-bottom: 1px solid #f5f5f5;
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+
+    .feature-list li::before {
+      content: "✓ ";
+      color: #10b981;
+      font-weight: 700;
+    }
+
+    .persona {
+      border: 1px solid #e8e6e0;
+      border-radius: 12px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .persona-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .pa1 {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .pa2 {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .pa3 {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .suggestion {
+      background: #f7f6f3;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border-left: 3px solid #ccc;
+    }
+
+    .sug-green {
+      border-color: #10b981;
+    }
+
+    .sug-blue {
+      border-color: #3b82f6;
+    }
+
+    .sug-purple {
+      border-color: #8b5cf6;
+    }
+
+    .sug-amber {
+      border-color: #f59e0b;
+    }
+
+    .sug-red {
+      border-color: #ef4444;
+      background: #fff5f5;
+    }
+
+    .sug-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .sug-body {
+      font-size: 12px;
+      color: #555;
+    }
+
+    .phase-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #f0ede8;
+      color: #666;
+    }
+
+    .header-zone {
+      padding: 1.5rem 0 1.25rem;
+      border-bottom: 1px solid #e8e6e0;
+      margin-bottom: 0;
+    }
+
+    .doc-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #111;
+      letter-spacing: -.01em;
+    }
+
+    .doc-sub {
+      font-size: 13px;
+      color: #888;
+      margin-top: 3px;
+    }
+
+    .dot-green::before {
+      content: "● ";
+      color: #10b981;
+    }
+
+    .dot-amber::before {
+      content: "● ";
+      color: #f59e0b;
+    }
+
+    .dot-gray::before {
+      content: "● ";
+      color: #ccc;
+    }
+
+    .mermaid-wrap {
+      background: #f7f6f3;
+      border-radius: 12px;
+      padding: 16px;
+      margin: .75rem 0;
+      overflow-x: auto;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin: .75rem 0;
+    }
+
+    .metric {
+      background: #f7f6f3;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: #888;
+      margin-top: 2px;
+    }
+
+    /* ── Layout ── */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 210px;
+      min-width: 210px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      border-right: 1px solid #f0ede8;
+      padding: 20px 0;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      padding: 0 16px 16px;
+      border-bottom: 1px solid #f0ede8;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-logo {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111;
+      letter-spacing: -.01em;
+    }
+
+    .sidebar-sub {
+      font-size: 11px;
+      color: #aaa;
+      margin-top: 2px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 16px;
+      text-decoration: none;
+      color: #666;
+      font-size: 12px;
+      border-left: 2px solid transparent;
+      transition: all .15s;
+      line-height: 1.3;
+    }
+
+    .toc-link:hover {
+      color: #111;
+      background: #f7f6f3;
+      border-left-color: #ccc;
+    }
+
+    .toc-link.active {
+      color: #1e40af;
+      background: #eff6ff;
+      border-left-color: #3b82f6;
+      font-weight: 600;
+    }
+
+    .toc-num {
+      font-size: 10px;
+      color: #bbb;
+      font-weight: 600;
+      min-width: 18px;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 0 36px 80px;
+      max-width: 860px;
+    }
+
+    @media(max-width:768px) {
+      .sidebar {
+        display: none;
+      }
+
+      .main {
+        padding: 0 16px 60px;
+      }
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">Philled AI</div>
+        <div class="sidebar-sub">Architecture Plan · v0.2</div>
+      </div>
+      <a href="#s0" class="toc-link" data-id="s0"><span class="toc-num">00</span>Overview</a>
+      <a href="#s9" class="toc-link" data-id="s9"><span class="toc-num">01</span>User Journey</a>
+      <a href="#s1" class="toc-link" data-id="s1"><span class="toc-num">02</span>Architecture</a>
+      <a href="#s2" class="toc-link" data-id="s2"><span class="toc-num">03</span>Auth Bridge</a>
+      <a href="#s3" class="toc-link" data-id="s3"><span class="toc-num">04</span>AI Layer</a>
+      <a href="#s12" class="toc-link" data-id="s12"><span class="toc-num">05</span>Chat System</a>
+      <a href="#s6" class="toc-link" data-id="s6"><span class="toc-num">06</span>Matching</a>
+      <a href="#s4" class="toc-link" data-id="s4"><span class="toc-num">07</span>Frontend</a>
+      <a href="#s5" class="toc-link" data-id="s5"><span class="toc-num">08</span>Database</a>
+      <a href="#s7" class="toc-link" data-id="s7"><span class="toc-num">09</span>Infrastructure</a>
+      <a href="#s16" class="toc-link" data-id="s16"><span class="toc-num">10</span>Alt: Vercel / Supabase</a>
+      <a href="#s14" class="toc-link" data-id="s14"><span class="toc-num">11</span>White Label</a>
+      <a href="#s10" class="toc-link" data-id="s10"><span class="toc-num">12</span>Pricing</a>
+      <a href="#s8" class="toc-link" data-id="s8"><span class="toc-num">13</span>Timeline</a>
+      <a href="#s11" class="toc-link" data-id="s11"><span class="toc-num">14</span>Suggestions</a>
+      <a href="#s13" class="toc-link" data-id="s13"><span class="toc-num">15</span>CTO Summary</a>
+      <a href="#s15" class="toc-link" data-id="s15"><span class="toc-num">16</span>Admin Panel</a>
+    </div>
+
+    <div class="main">
+      <div class="header-zone">
+        <div class="doc-title">Philled AI — Architecture &amp; Product Plan</div>
+        <div class="doc-sub">workinitiatives.com.au · 50k active users · AI auto-application layer · v0.3 · April 2026
+        </div>
+      </div>
+
+      <section class="section" id="s0">
+        <div class="section-meta">00 — Overview</div>
+        <h2>What is Philled AI?</h2>
+        <p>Philled AI is an AI-native job auto-application layer built on top of <strong>workinitiatives.com.au</strong>
+          — an Australian social enterprise job platform with 50,000 active users across construction/trades, migration,
+          and skilled professionals. It surfaces as a floating widget on the WorkInitiatives web app, then redirects
+          into a
+          dedicated subdomain (<code>philled.workinitiatives.com.au</code>) where the full AI experience lives.</p>
+
+        <div class="alert alert-info">The core bet: job seekers don't fail because they lack skills — they fail because
+          applications are time-consuming, generic, and poorly targeted. Philled AI eliminates that friction entirely.
+        </div>
+
+        <h3>The Problem</h3>
+        <div class="grid-3">
+          <div class="card">
+            <div class="badge badge-red" style="margin-bottom:8px">For Job Seekers</div>
+            <p style="font-size:13px;margin:0">Writing tailored cover letters for 20+ applications takes hours. Most
+              never get opened. Candidates give up or send mass-apply generic letters that get ignored.</p>
+          </div>
+          <div class="card">
+            <div class="badge badge-amber" style="margin-bottom:8px">For Employers</div>
+            <p style="font-size:13px;margin:0">Inbound applications are mostly noise. Low signal-to-noise ratio wastes
+              recruiter time. Genuine skill-matched candidates get buried in volume.</p>
+          </div>
+          <div class="card">
+            <div class="badge badge-purple" style="margin-bottom:8px">For the Platform</div>
+            <p style="font-size:13px;margin:0">workinitiatives.com.au has 50k users but low application conversion. No
+              AI differentiation. Commoditised.</p>
+          </div>
+        </div>
+
+        <h3>The Solution — Three Modes</h3>
+        <div class="grid-3">
+          <div class="card">
+            <div style="font-size:20px;margin-bottom:8px">🧑‍💼</div>
+            <div class="badge badge-blue" style="margin-bottom:6px">Mode 1 — White Collar</div>
+            <p style="font-size:13px;margin:0"><strong>Human-in-the-loop.</strong> AI curates the 5–10 best matches each
+              week. User reviews each one, edits the AI-generated cover letter, then approves. Full control, minimal
+              time.</p>
+          </div>
+          <div class="card">
+            <div style="font-size:20px;margin-bottom:8px">🔧</div>
+            <div class="badge badge-green" style="margin-bottom:6px">Mode 2 — Blue Collar / Consultant</div>
+            <p style="font-size:13px;margin:0"><strong>Set and forget.</strong> User configures criteria once (location,
+              role type, salary floor). AI applies continuously 24/7. Daily digest shows what was submitted. Zero manual
+              effort.</p>
+          </div>
+          <div class="card">
+            <div style="font-size:20px;margin-bottom:8px">🎓</div>
+            <div class="badge badge-amber" style="margin-bottom:6px">Mode 3 — Career Start</div>
+            <p style="font-size:13px;margin:0"><strong>Full AI pilot.</strong> 15-turn assessment chat. AI builds the
+              profile, identifies the best-fit career paths, applies strategically, and sends weekly progress reports.
+            </p>
+          </div>
+        </div>
+
+        <h3>Key Technical Bets</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Decision</th>
+              <th>Choice</th>
+              <th>Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Subdomain architecture</td>
+              <td><code>philled.workinitiatives.com.au</code></td>
+              <td>Own the session, cookies, and data model without touching the WI codebase</td>
+            </tr>
+            <tr>
+              <td>Auth strategy</td>
+              <td>Short-lived token exchange bridge</td>
+              <td>JWT never in URLs; httpOnly cookies; WI app stays unchanged</td>
+            </tr>
+            <tr>
+              <td>LLM stack</td>
+              <td>Claude Sonnet (chat/rank) + Haiku (bulk)</td>
+              <td>Quality where it matters, cost control at scale</td>
+            </tr>
+            <tr>
+              <td>Vector DB</td>
+              <td>pgvector in Postgres</td>
+              <td>No extra infra; co-located with relational data; ANN on 1536-dim embeddings</td>
+            </tr>
+            <tr>
+              <td>Extensibility</td>
+              <td>IPlatformAdapter interface</td>
+              <td>workinitiatives = Adapter v1; Other Platforms = New Platform with adapters; with zero core changes in
+                later phases</td>
+            </tr>
+            <tr>
+              <td>Runtime</td>
+              <td>ECS Fargate (not Lambda)</td>
+              <td>Persistent DB connection pools; predictable cost; streaming SSE support</td>
+            </tr>
+            <tr>
+              <td>Region</td>
+              <td>ap-southeast-2 (Sydney)</td>
+              <td>Australian Privacy Act compliance; data sovereignty; low latency for AU users</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Scale Context</h3>
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="metric-val">50k</div>
+            <div class="metric-label">Active Users</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">3</div>
+            <div class="metric-label">AI Modes</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">5~6wk</div>
+            <div class="metric-label">To GA</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">~$950</div>
+            <div class="metric-label">AUD/mo Launch Cost</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">TBD</div>
+            <div class="metric-label">Pro Tier (CTO to set)</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">4</div>
+            <div class="metric-label">AWS Services (core)</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="s9">
+        <div class="section-meta">01 — Experience &amp; Personas</div>
+        <h2>User Journey &amp; Surfaces</h2>
+        <p>Philled AI operates across two distinct surfaces with a deliberate division of responsibility. <strong>The
+            widget</strong> lives on the existing workinitiatives.com.au site — it is lightweight, ambient, and
+          non-disruptive. <strong>The main app</strong> at <code>philled.workinitiatives.com.au</code> is where the full
+          AI experience happens. The widget never tries to replace the main app; it exists to give users a reason to
+          open it.</p>
+
+        <!-- ═══ SURFACE OVERVIEW ════════════════════════════════════════════════════ -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1.25rem 0;">
+
+          <!-- Widget column -->
+          <div style="border:1.5px solid #bfdbfe;border-radius:14px;overflow:hidden;">
+            <div style="background:#dbeafe;padding:12px 16px;border-bottom:1px solid #bfdbfe;">
+              <div style="font-size:12px;font-weight:700;color:#1e40af;text-transform:uppercase;letter-spacing:.06em;">
+                Surface 1 — The Widget</div>
+              <div style="font-size:13px;color:#1e3a8a;margin-top:2px;">Embedded on workinitiatives.com.au</div>
+            </div>
+            <div style="padding:14px 16px;font-size:13px;color:#444;">
+              <p style="margin-bottom:8px;">A <strong>floating action pill</strong> injected via a single
+                <code>&lt;script&gt;</code> tag. Always visible. Expands into a compact popup on click. Never navigates
+                away from the host page — the user stays on the WI site throughout.
+              </p>
+              <div style="font-size:12px;color:#666;background:#f0f6ff;border-radius:8px;padding:10px;">
+                <strong>Design constraints:</strong> ~12KB gzipped · zero impact on host page performance · no iframes ·
+                postMessage for token passing · closes on outside click
+              </div>
+            </div>
+          </div>
+
+          <!-- Main app column -->
+          <div style="border:1.5px solid #a7f3d0;border-radius:14px;overflow:hidden;">
+            <div style="background:#d1fae5;padding:12px 16px;border-bottom:1px solid #a7f3d0;">
+              <div style="font-size:12px;font-weight:700;color:#065f46;text-transform:uppercase;letter-spacing:.06em;">
+                Surface 2 — The Main App</div>
+              <div style="font-size:13px;color:#064e3b;margin-top:2px;">philled.workinitiatives.com.au</div>
+            </div>
+            <div style="padding:14px 16px;font-size:13px;color:#444;">
+              <p style="margin-bottom:8px;">A full <strong>Next.js app</strong> on its own subdomain. This is where the
+                AI lives — chat sessions, job matching, cover letter generation, application tracking, and profile
+                management. Users land here after clicking "Open Philled AI" in the widget.</p>
+              <div style="font-size:12px;color:#666;background:#f0fdf9;border-radius:8px;padding:10px;">
+                <strong>Owns:</strong> authentication session · user profile · all AI interactions · billing &amp; plan
+                management · application history
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ WIDGET DETAIL ══════════════════════════════════════════════════════ -->
+        <h3 style="margin-top:1.75rem;">The Widget — State by State</h3>
+        <p>The widget has four distinct states depending on auth status and whether the user has previously set up
+          Philled AI. Each state is a different render of the same popup container.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:.75rem 0 1.5rem;">
+
+          <!-- State 1 -->
+          <div style="border:1px solid #e8e6e0;border-radius:12px;overflow:hidden;">
+            <div
+              style="background:#f7f6f3;padding:8px 12px;border-bottom:1px solid #e8e6e0;font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.05em;">
+              State 1 · Collapsed</div>
+            <div style="padding:12px;">
+              <!-- Widget icon mockup -->
+              <div style="display:flex;justify-content:center;margin-bottom:10px;">
+                <div
+                  style="background:#1e40af;border-radius:50px;padding:8px 14px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 12px rgba(30,64,175,.25);">
+                  <div style="width:8px;height:8px;background:#fff;border-radius:50%;"></div>
+                  <div style="font-size:11px;font-weight:700;color:#fff;">Philled AI</div>
+                  <div
+                    style="background:#ef4444;border-radius:999px;font-size:9px;font-weight:700;color:#fff;padding:1px 5px;min-width:16px;text-align:center;">
+                    3</div>
+                </div>
+              </div>
+              <div style="font-size:11px;color:#666;line-height:1.5;">
+                Floating pill, bottom-right corner. The <span
+                  style="background:#fee2e2;color:#991b1b;padding:1px 4px;border-radius:3px;font-size:10px;">badge</span>
+                shows unread notifications. Always visible across all WI pages.
+              </div>
+            </div>
+          </div>
+
+          <!-- State 2 -->
+          <div style="border:1px solid #e8e6e0;border-radius:12px;overflow:hidden;">
+            <div
+              style="background:#f7f6f3;padding:8px 12px;border-bottom:1px solid #e8e6e0;font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.05em;">
+              State 2 · Not Authed</div>
+            <div style="padding:12px;">
+              <div style="border:1px solid #e8e6e0;border-radius:8px;padding:10px;background:#fff;font-size:11px;">
+                <div style="font-weight:700;color:#111;margin-bottom:4px;">👋 Smarter job applications, automatically.
+                </div>
+                <div style="color:#666;margin-bottom:8px;font-size:10.5px;">AI matches, writes, and submits applications
+                  for you.</div>
+                <div
+                  style="background:#1e40af;color:#fff;border-radius:6px;padding:5px 10px;font-size:10.5px;font-weight:600;text-align:center;cursor:pointer;">
+                  Sign in to WorkInitiatives →</div>
+              </div>
+              <div style="font-size:11px;color:#666;margin-top:8px;line-height:1.5;">Auth triggered via JWT bridge. If
+                user is already signed in to the WI site, the token is read silently from <code
+                  style="font-size:10px;">window.__WI_TOKEN</code>.</div>
+            </div>
+          </div>
+
+          <!-- State 3 -->
+          <div style="border:1px solid #e8e6e0;border-radius:12px;overflow:hidden;">
+            <div
+              style="background:#f7f6f3;padding:8px 12px;border-bottom:1px solid #e8e6e0;font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.05em;">
+              State 3 · First Time</div>
+            <div style="padding:12px;">
+              <div style="border:1px solid #e8e6e0;border-radius:8px;padding:10px;background:#fff;font-size:11px;">
+                <div style="font-weight:700;color:#111;margin-bottom:6px;">✨ Welcome, Sarah</div>
+                <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:8px;">
+                  <div
+                    style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:5px;padding:4px 8px;font-size:10px;color:#065f46;">
+                    🧑‍💼 Review &amp; Approve (White collar)</div>
+                  <div
+                    style="background:#f7f6f3;border:1px solid #e8e6e0;border-radius:5px;padding:4px 8px;font-size:10px;color:#555;">
+                    🔧 Auto-apply (Trades)</div>
+                  <div
+                    style="background:#f7f6f3;border:1px solid #e8e6e0;border-radius:5px;padding:4px 8px;font-size:10px;color:#555;">
+                    🎓 Career Start</div>
+                </div>
+                <div
+                  style="background:#1e40af;color:#fff;border-radius:6px;padding:5px 10px;font-size:10.5px;font-weight:600;text-align:center;">
+                  Set up Philled AI →</div>
+              </div>
+              <div style="font-size:11px;color:#666;margin-top:8px;line-height:1.5;">Mode selector preview. Clicking
+                opens main app for full onboarding — profile import + mode-specific setup.</div>
+            </div>
+          </div>
+
+          <!-- State 4 -->
+          <div style="border:2px solid #3b82f6;border-radius:12px;overflow:hidden;">
+            <div
+              style="background:#dbeafe;padding:8px 12px;border-bottom:1px solid #bfdbfe;font-size:11px;font-weight:700;color:#1e40af;text-transform:uppercase;letter-spacing:.05em;">
+              State 4 · Returning User ★</div>
+            <div style="padding:12px;">
+              <div style="font-size:10.5px;color:#888;margin-bottom:6px;">This is the full active widget — see panel
+                breakdown below.</div>
+              <div style="font-size:11px;color:#444;line-height:1.6;">
+                <div style="display:flex;align-items:center;gap:5px;margin-bottom:3px;">
+                  <div style="width:6px;height:6px;background:#10b981;border-radius:50%;"></div>Quick Peek — top matches
+                </div>
+                <div style="display:flex;align-items:center;gap:5px;margin-bottom:3px;">
+                  <div style="width:6px;height:6px;background:#3b82f6;border-radius:50%;"></div>Stats — activity
+                  snapshot
+                </div>
+                <div style="display:flex;align-items:center;gap:5px;margin-bottom:3px;">
+                  <div style="width:6px;height:6px;background:#f59e0b;border-radius:50%;"></div>Notifications — live
+                  updates
+                </div>
+                <div style="display:flex;align-items:center;gap:5px;">
+                  <div style="width:6px;height:6px;background:#8b5cf6;border-radius:50%;"></div>Plan &amp; usage meter
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ STATE 4 PANEL BREAKDOWN ═══════════════════════════════════════════ -->
+        <h3>State 4 — Returning User Widget (Panel Breakdown)</h3>
+        <p>The active widget popup is ~340×480px and renders four scrollable panels. It is the user's ambient view into
+          Philled AI without leaving the WI site.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:.75rem 0;">
+
+          <!-- Quick Peek -->
+          <div style="border:1px solid #a7f3d0;border-radius:12px;overflow:hidden;">
+            <div
+              style="background:#d1fae5;padding:10px 14px;border-bottom:1px solid #a7f3d0;display:flex;align-items:center;gap:8px;">
+              <div style="width:10px;height:10px;background:#10b981;border-radius:50%;"></div>
+              <div style="font-size:12px;font-weight:700;color:#065f46;">Quick Peek — Top Matches</div>
+            </div>
+            <div style="padding:12px 14px;">
+              <p style="font-size:12px;color:#444;margin-bottom:10px;">Shows the <strong>top 3 AI-matched jobs</strong>
+                for this user this week. Each card is minimal: company, title, and a match score pill. Enough context to
+                decide whether to open the full app.</p>
+              <!-- Mock job cards -->
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <div
+                  style="border:1px solid #e8e6e0;border-radius:7px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;background:#fff;">
+                  <div>
+                    <div style="font-size:11px;font-weight:600;color:#111;">Project Manager – Infrastructure</div>
+                    <div style="font-size:10px;color:#888;">Multiplex · Melbourne</div>
+                  </div>
+                  <div
+                    style="background:#d1fae5;color:#065f46;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;">
+                    94%</div>
+                </div>
+                <div
+                  style="border:1px solid #e8e6e0;border-radius:7px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;background:#fff;">
+                  <div>
+                    <div style="font-size:11px;font-weight:600;color:#111;">Senior PM – Rail Projects</div>
+                    <div style="font-size:10px;color:#888;">John Holland · Remote</div>
+                  </div>
+                  <div
+                    style="background:#d1fae5;color:#065f46;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;">
+                    88%</div>
+                </div>
+                <div
+                  style="border:1px solid #e8e6e0;border-radius:7px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;background:#fff;">
+                  <div>
+                    <div style="font-size:11px;font-weight:600;color:#111;">Delivery Manager – Commercial</div>
+                    <div style="font-size:10px;color:#888;">CIMIC Group · Sydney</div>
+                  </div>
+                  <div
+                    style="background:#fef3c7;color:#92400e;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;">
+                    81%</div>
+                </div>
+              </div>
+              <div style="margin-top:8px;font-size:11px;color:#888;">Tap a card to open the full review in the app.
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div style="border:1px solid #bfdbfe;border-radius:12px;overflow:hidden;">
+            <div
+              style="background:#dbeafe;padding:10px 14px;border-bottom:1px solid #bfdbfe;display:flex;align-items:center;gap:8px;">
+              <div style="width:10px;height:10px;background:#3b82f6;border-radius:50%;"></div>
+              <div style="font-size:12px;font-weight:700;color:#1e40af;">Stats — Activity Snapshot</div>
+            </div>
+            <div style="padding:12px 14px;">
+              <p style="font-size:12px;color:#444;margin-bottom:10px;">A <strong>lightweight summary</strong> of what
+                Philled AI has done for the user. Designed to be reassuring and motivating — the AI is working even when
+                the user isn't.</p>
+              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px;">
+                <div style="background:#f7f6f3;border-radius:8px;padding:8px 10px;text-align:center;">
+                  <div style="font-size:20px;font-weight:700;color:#111;">12</div>
+                  <div style="font-size:10px;color:#888;">Apps sent this week</div>
+                </div>
+                <div style="background:#f7f6f3;border-radius:8px;padding:8px 10px;text-align:center;">
+                  <div style="font-size:20px;font-weight:700;color:#111;">47</div>
+                  <div style="font-size:10px;color:#888;">Jobs matched</div>
+                </div>
+                <div style="background:#f7f6f3;border-radius:8px;padding:8px 10px;text-align:center;">
+                  <div style="font-size:20px;font-weight:700;color:#111;">3</div>
+                  <div style="font-size:10px;color:#888;">Employer views</div>
+                </div>
+                <div style="background:#f7f6f3;border-radius:8px;padding:8px 10px;text-align:center;">
+                  <div style="font-size:20px;font-weight:700;color:#111;">86%</div>
+                  <div style="font-size:10px;color:#888;">Profile strength</div>
+                </div>
+              </div>
+              <div style="background:#fff;border:1px solid #e8e6e0;border-radius:7px;padding:6px 10px;">
+                <div style="font-size:10px;color:#555;margin-bottom:4px;font-weight:600;">Response rate trend</div>
+                <div style="display:flex;align-items:flex-end;gap:3px;height:28px;">
+                  <div style="flex:1;background:#dbeafe;border-radius:2px 2px 0 0;" style="height:40%"></div>
+                  <div style="flex:1;background:#93c5fd;border-radius:2px 2px 0 0;height:55%;"></div>
+                  <div style="flex:1;background:#60a5fa;border-radius:2px 2px 0 0;height:65%;"></div>
+                  <div style="flex:1;background:#3b82f6;border-radius:2px 2px 0 0;height:80%;"></div>
+                  <div style="flex:1;background:#1d4ed8;border-radius:2px 2px 0 0;height:100%;"></div>
+                </div>
+                <div style="font-size:9px;color:#aaa;margin-top:2px;">Last 5 weeks · ↑ improving</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div style="border:1px solid #fcd34d;border-radius:12px;overflow:hidden;">
+            <div
+              style="background:#fef3c7;padding:10px 14px;border-bottom:1px solid #fcd34d;display:flex;align-items:center;gap:8px;">
+              <div style="width:10px;height:10px;background:#f59e0b;border-radius:50%;"></div>
+              <div style="font-size:12px;font-weight:700;color:#92400e;">Notifications</div>
+              <div
+                style="background:#ef4444;border-radius:999px;font-size:9px;font-weight:700;color:#fff;padding:1px 6px;min-width:16px;text-align:center;margin-left:auto;">
+                3</div>
+            </div>
+            <div style="padding:12px 14px;">
+              <p style="font-size:12px;color:#444;margin-bottom:10px;">Real-time events surfaced <strong>without the
+                  user having to open the main app</strong>. Each notification deep-links into the correct view in the
+                main app when tapped.</p>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <div
+                  style="border-left:3px solid #10b981;padding:7px 10px;background:#f0fdf4;border-radius:0 7px 7px 0;">
+                  <div style="font-size:11px;font-weight:600;color:#065f46;">✅ Application submitted</div>
+                  <div style="font-size:10.5px;color:#555;margin-top:1px;">Project Manager @ Multiplex — cover letter
+                    approved &amp; sent</div>
+                  <div style="font-size:10px;color:#aaa;margin-top:2px;">2 hours ago</div>
+                </div>
+                <div
+                  style="border-left:3px solid #3b82f6;padding:7px 10px;background:#eff6ff;border-radius:0 7px 7px 0;">
+                  <div style="font-size:11px;font-weight:600;color:#1e40af;">👁 Application viewed</div>
+                  <div style="font-size:10.5px;color:#555;margin-top:1px;">John Holland opened your application · Senior
+                    PM – Rail</div>
+                  <div style="font-size:10px;color:#aaa;margin-top:2px;">Yesterday at 3:41 PM</div>
+                </div>
+                <div
+                  style="border-left:3px solid #f59e0b;padding:7px 10px;background:#fffbeb;border-radius:0 7px 7px 0;">
+                  <div style="font-size:11px;font-weight:600;color:#92400e;">🆕 5 new matches</div>
+                  <div style="font-size:10.5px;color:#555;margin-top:1px;">New roles added matching your profile —
+                    review &amp; approve</div>
+                  <div style="font-size:10px;color:#aaa;margin-top:2px;">Today at 9:00 AM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pricing / Plan -->
+          <div style="border:1px solid #ddd9f9;border-radius:12px;overflow:hidden;">
+            <div
+              style="background:#ede9fe;padding:10px 14px;border-bottom:1px solid #ddd9f9;display:flex;align-items:center;gap:8px;">
+              <div style="width:10px;height:10px;background:#8b5cf6;border-radius:50%;"></div>
+              <div style="font-size:12px;font-weight:700;color:#5b21b6;">Plan &amp; Usage</div>
+            </div>
+            <div style="padding:12px 14px;">
+              <p style="font-size:12px;color:#444;margin-bottom:10px;">Shows current plan, usage against limits, and
+                contextual upgrade prompts. The prompt is <strong>only shown when the user is approaching or at their
+                  limit</strong> — never on every open.</p>
+              <div style="background:#fff;border:1px solid #e8e6e0;border-radius:8px;padding:10px;margin-bottom:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <div style="font-size:11px;font-weight:700;color:#111;">Free Plan</div>
+                  <div
+                    style="background:#ede9fe;color:#5b21b6;font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;">
+                    Free</div>
+                </div>
+                <div style="font-size:10.5px;color:#666;margin-bottom:4px;">Applications this month</div>
+                <div style="height:6px;background:#f0ede8;border-radius:999px;overflow:hidden;margin-bottom:4px;">
+                  <div
+                    style="width:80%;height:100%;background:linear-gradient(90deg,#8b5cf6,#6d28d9);border-radius:999px;">
+                  </div>
+                </div>
+                <div style="font-size:10px;color:#888;">4 / 5 used · <span style="color:#ef4444;font-weight:600;">1
+                    remaining</span></div>
+              </div>
+              <div
+                style="background:linear-gradient(135deg,#1e40af,#6d28d9);border-radius:8px;padding:10px;color:#fff;">
+                <div style="font-size:11px;font-weight:700;margin-bottom:2px;">Upgrade to Active Plan</div>
+                <div style="font-size:10px;opacity:.85;margin-bottom:6px;">50 applications · all modes · AI cover
+                  letters</div>
+                <div
+                  style="background:rgba(255,255,255,.2);border-radius:5px;padding:4px 10px;font-size:10.5px;font-weight:600;text-align:center;cursor:pointer;">
+                  Upgrade now →</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Widget CTA Bar -->
+        <div
+          style="background:#1e40af;border-radius:10px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;">
+          <div style="color:#fff;">
+            <div style="font-size:13px;font-weight:600;">Ready to apply?</div>
+            <div style="font-size:11px;opacity:.75;margin-top:1px;">Open Philled AI for the full experience — chat,
+              manage, track.</div>
+          </div>
+          <div
+            style="background:#fff;color:#1e40af;border-radius:6px;padding:6px 16px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">
+            Open Philled AI →</div>
+        </div>
+
+        <!-- ═══ MAIN APP ════════════════════════════════════════════════════════════ -->
+        <h3>The Main App — What Happens After "Open Philled AI"</h3>
+        <p>The main app at <code>philled.workinitiatives.com.au</code> receives the user with their JWT already
+          exchanged (handled by the widget's auth bridge). First-time users are routed into onboarding. Returning users
+          land on their mode-specific dashboard.</p>
+
+        <!-- Onboarding -->
+        <div style="border:1px solid #e8e6e0;border-radius:12px;margin-bottom:14px;overflow:hidden;">
+          <div
+            style="background:#f7f6f3;padding:10px 16px;border-bottom:1px solid #e8e6e0;font-size:12px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.05em;">
+            Onboarding (first-time users only · ~3 minutes)
+          </div>
+          <div style="padding:14px 16px;">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+              <div style="text-align:center;padding:10px;">
+                <div
+                  style="width:28px;height:28px;background:#dbeafe;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#1e40af;margin:0 auto 8px;">
+                  1</div>
+                <div style="font-size:12px;font-weight:600;margin-bottom:3px;">Import Profile</div>
+                <div style="font-size:11px;color:#666;">Auto-fills from WorkInitiatives profile. User reviews, adds
+                  salary range and preferences. One-time.</div>
+              </div>
+              <div style="text-align:center;padding:10px;border-left:1px solid #f0ede8;border-right:1px solid #f0ede8;">
+                <div
+                  style="width:28px;height:28px;background:#d1fae5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#065f46;margin:0 auto 8px;">
+                  2</div>
+                <div style="font-size:12px;font-weight:600;margin-bottom:3px;">Choose Mode</div>
+                <div style="font-size:11px;color:#666;">User picks Mode 1 / 2 / 3 with a short description of each. Mode
+                  can be changed at any time from settings.</div>
+              </div>
+              <div style="text-align:center;padding:10px;">
+                <div
+                  style="width:28px;height:28px;background:#fef3c7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#92400e;margin:0 auto 8px;">
+                  3</div>
+                <div style="font-size:12px;font-weight:600;margin-bottom:3px;">Mode Setup</div>
+                <div style="font-size:11px;color:#666;">Mode 1: nothing extra. Mode 2: configure criteria (6-turn chat).
+                  Mode 3: begins the 15-turn assessment immediately.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode dashboards -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:.75rem 0 1.5rem;">
+
+          <!-- Mode 1 -->
+          <div style="border:1.5px solid #bfdbfe;border-radius:12px;overflow:hidden;">
+            <div style="background:#dbeafe;padding:10px 14px;border-bottom:1px solid #bfdbfe;">
+              <div style="font-size:11px;font-weight:700;color:#1e40af;text-transform:uppercase;letter-spacing:.05em;">
+                Mode 1 · White Collar</div>
+              <div style="font-size:10.5px;color:#1e3a8a;margin-top:1px;">Human-in-the-loop</div>
+            </div>
+            <div style="padding:12px 14px;font-size:12px;color:#444;">
+              <div style="margin-bottom:10px;display:flex;flex-direction:column;gap:5px;">
+                <div style="display:flex;gap:7px;align-items:flex-start;">
+                  <div
+                    style="min-width:16px;height:16px;border-radius:50%;background:#1e40af;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;">
+                    1</div>
+                  <div><strong>Weekly curation</strong> — AI presents top 5–10 job cards. Each shows match score, role,
+                    company, and a one-line AI reasoning.</div>
+                </div>
+                <div style="display:flex;gap:7px;align-items:flex-start;">
+                  <div
+                    style="min-width:16px;height:16px;border-radius:50%;background:#1e40af;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;">
+                    2</div>
+                  <div><strong>Cover letter review</strong> — Click "Apply" to open the AI draft. User can edit inline
+                    before approving.</div>
+                </div>
+                <div style="display:flex;gap:7px;align-items:flex-start;">
+                  <div
+                    style="min-width:16px;height:16px;border-radius:50%;background:#1e40af;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;">
+                    3</div>
+                  <div><strong>Approve &amp; submit</strong> — One click. Application sent via WorkInitiatives adapter.
+                    Logged to tracker.</div>
+                </div>
+                <div style="display:flex;gap:7px;align-items:flex-start;">
+                  <div
+                    style="min-width:16px;height:16px;border-radius:50%;background:#1e40af;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;">
+                    4</div>
+                  <div><strong>Chat assistant</strong> — User can ask "find me something more senior" or "only remote" —
+                    AI re-runs matching with updated criteria.</div>
+                </div>
+              </div>
+              <div style="background:#f0f6ff;border-radius:7px;padding:8px;font-size:11px;color:#1e40af;">
+                <strong>Effort:</strong> 5–15 min/week<br />
+                <strong>Applications:</strong> 5–10/week<br />
+                <strong>Plan needed:</strong> Pro
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode 2 -->
+          <div style="border:1.5px solid #a7f3d0;border-radius:12px;overflow:hidden;">
+            <div style="background:#d1fae5;padding:10px 14px;border-bottom:1px solid #a7f3d0;">
+              <div style="font-size:11px;font-weight:700;color:#065f46;text-transform:uppercase;letter-spacing:.05em;">
+                Mode 2 · Blue Collar / Consultant</div>
+              <div style="font-size:10.5px;color:#064e3b;margin-top:1px;">Set and forget</div>
+            </div>
+            <div style="padding:12px 14px;font-size:12px;color:#444;">
+              <div style="margin-bottom:10px;display:flex;flex-direction:column;gap:5px;">
+                <div style="display:flex;gap:7px;align-items:flex-start;">
+                  <div
+                    style="min-width:16px;height:16px;border-radius:50%;background:#10b981;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;">
+                    1</div>
+                  <div><strong>Criteria setup (once)</strong> — 6-turn chat. Location, role type, salary floor, excluded
+                    industries. Saved to profile.</div>
+                </div>
+                <div style="display:flex;gap:7px;align-items:flex-start;">
+                  <div
+                    style="min-width:16px;height:16px;border-radius:50%;background:#10b981;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;">
+                    2</div>
+                  <div><strong>AI runs 24/7</strong> — Jobs synced every 15 min. Matching runs on new jobs. Cover
+                    letters generated via Haiku batch. Applications submitted automatically.</div>
+                </div>
+                <div style="display:flex;gap:7px;align-items:flex-start;">
+                  <div
+                    style="min-width:16px;height:16px;border-radius:50%;background:#10b981;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;">
+                    3</div>
+                  <div><strong>Daily digest</strong> — SES email every morning: X applications sent, top employer names,
+                    any responses received.</div>
+                </div>
+                <div style="display:flex;gap:7px;align-items:flex-start;">
+                  <div
+                    style="min-width:16px;height:16px;border-radius:50%;background:#10b981;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;">
+                    4</div>
+                  <div><strong>Pause / resume toggle</strong> — User can pause auto-apply (e.g. they just started a
+                    contract) and resume with one click.</div>
+                </div>
+              </div>
+              <div style="background:#f0fdf4;border-radius:7px;padding:8px;font-size:11px;color:#065f46;">
+                <strong>Effort:</strong> Setup once, check digest daily<br />
+                <strong>Applications:</strong> 30–50/week<br />
+                <strong>Plan needed:</strong> Unlimited
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode 3 -->
+          <div style="border:1.5px solid #fcd34d;border-radius:12px;overflow:hidden;">
+            <div style="background:#fef3c7;padding:10px 14px;border-bottom:1px solid #fcd34d;">
+              <div style="font-size:11px;font-weight:700;color:#92400e;text-transform:uppercase;letter-spacing:.05em;">
+                Mode 3 · Career Start</div>
+              <div style="font-size:10.5px;color:#78350f;margin-top:1px;">Full AI pilot</div>
+            </div>
+            <div style="padding:12px 14px;font-size:12px;color:#444;">
+              <div style="margin-bottom:10px;display:flex;flex-direction:column;gap:5px;">
+                <div style="display:flex;gap:7px;align-items:flex-start;">
+                  <div
+                    style="min-width:16px;height:16px;border-radius:50%;background:#f59e0b;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;">
+                    1</div>
+                  <div><strong>15-turn assessment</strong> — Conversational career counsellor chat. Background, skills,
+                    preferences, goals. Structured output at turn 15.</div>
+                </div>
+                <div style="display:flex;gap:7px;align-items:flex-start;">
+                  <div
+                    style="min-width:16px;height:16px;border-radius:50%;background:#f59e0b;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;">
+                    2</div>
+                  <div><strong>Profile review</strong> — AI presents the career profile it built. User confirms or
+                    corrects. Profile is then embedded and used for matching.</div>
+                </div>
+                <div style="display:flex;gap:7px;align-items:flex-start;">
+                  <div
+                    style="min-width:16px;height:16px;border-radius:50%;background:#f59e0b;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;">
+                    3</div>
+                  <div><strong>Strategic applications</strong> — AI selects roles that develop the identified career
+                    path, not just any match. Applies automatically.</div>
+                </div>
+                <div style="display:flex;gap:7px;align-items:flex-start;">
+                  <div
+                    style="min-width:16px;height:16px;border-radius:50%;background:#f59e0b;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;">
+                    4</div>
+                  <div><strong>Weekly report</strong> — What was applied, why those roles, what responses came in. Keeps
+                    a nervous grad informed and confident.</div>
+                </div>
+              </div>
+              <div style="background:#fffbeb;border-radius:7px;padding:8px;font-size:11px;color:#92400e;">
+                <strong>Effort:</strong> Assessment once, then zero<br />
+                <strong>Applications:</strong> AI-paced, strategic<br />
+                <strong>Plan needed:</strong> Unlimited
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Application tracker -->
+        <div style="border:1px solid #e8e6e0;border-radius:12px;overflow:hidden;margin-bottom:1.5rem;">
+          <div
+            style="background:#f7f6f3;padding:10px 16px;border-bottom:1px solid #e8e6e0;font-size:12px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.05em;">
+            Shared — Application Tracker (all modes)</div>
+          <div
+            style="padding:14px 16px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;text-align:center;font-size:11px;">
+            <div style="padding:10px;border-right:1px solid #f0ede8;">
+              <div style="font-size:18px;margin-bottom:4px;">📤</div>
+              <div style="font-weight:600;color:#111;margin-bottom:2px;">Submitted</div>
+              <div style="color:#666;font-size:10.5px;">Application sent via adapter. Timestamped, cover letter
+                archived.</div>
+            </div>
+            <div style="padding:10px;border-right:1px solid #f0ede8;">
+              <div style="font-size:18px;margin-bottom:4px;">👁</div>
+              <div style="font-weight:600;color:#111;margin-bottom:2px;">Viewed</div>
+              <div style="color:#666;font-size:10.5px;">Employer opened the application. Notification sent to widget.
+              </div>
+            </div>
+            <div style="padding:10px;border-right:1px solid #f0ede8;">
+              <div style="font-size:18px;margin-bottom:4px;">📞</div>
+              <div style="font-weight:600;color:#111;margin-bottom:2px;">Response</div>
+              <div style="color:#666;font-size:10.5px;">Recruiter contacted candidate. User logs outcome manually or via
+                WI sync.</div>
+            </div>
+            <div style="padding:10px;border-right:1px solid #f0ede8;">
+              <div style="font-size:18px;margin-bottom:4px;">🤝</div>
+              <div style="font-weight:600;color:#111;margin-bottom:2px;">Interview</div>
+              <div style="color:#666;font-size:10.5px;">Interview scheduled. Interview prep module surfaces (Phase 3).
+              </div>
+            </div>
+            <div style="padding:10px;">
+              <div style="font-size:18px;margin-bottom:4px;">🎉</div>
+              <div style="font-weight:600;color:#111;margin-bottom:2px;">Hired</div>
+              <div style="color:#666;font-size:10.5px;">Outcome logged. Feeds back as signal to improve matching weights
+                over time.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ PERSONAS ════════════════════════════════════════════════════════════ -->
+        <h3>Personas — How Each User Experiences Both Surfaces</h3>
+        <div class="grid-3">
+          <div class="persona">
+            <div class="persona-avatar pa1">MR</div>
+            <div style="font-size:13px;font-weight:700;margin-bottom:2px;">Michael R., 36</div>
+            <div style="font-size:11px;color:#888;margin-bottom:8px;">Senior Project Manager · Mode 1</div>
+            <div style="font-size:12px;color:#444;margin-bottom:8px;">Opens the widget Monday morning while on
+              WorkInitiatives. Sees 3 new matches in Quick Peek. Checks the notification that Multiplex viewed his last
+              application. Opens the full app, reviews two new roles, edits one cover letter, approves both. Done in 8
+              minutes.</div>
+            <div style="font-size:11px;color:#1e40af;background:#eff6ff;padding:5px 8px;border-radius:6px;">Widget
+              usage: notifications + quick peek · App usage: review + approve</div>
+          </div>
+          <div class="persona">
+            <div class="persona-avatar pa2">CD</div>
+            <div style="font-size:13px;font-weight:700;margin-bottom:2px;">Carlos D., 29</div>
+            <div style="font-size:11px;color:#888;margin-bottom:8px;">Electrician (licensed) · Mode 2</div>
+            <div style="font-size:12px;color:#444;margin-bottom:8px;">Never opens the main app after initial setup. Gets
+              the SES daily digest at 7am. Glances at it over coffee — 8 applications sent, 2 employer views. When he
+              lands a contract, opens the widget and hits pause. Resumes in 8 weeks.</div>
+            <div style="font-size:11px;color:#065f46;background:#f0fdf4;padding:5px 8px;border-radius:6px;">Widget
+              usage: stats + pause/resume · App usage: initial setup only</div>
+          </div>
+          <div class="persona">
+            <div class="persona-avatar pa3">AK</div>
+            <div style="font-size:13px;font-weight:700;margin-bottom:2px;">Aisha K., 23</div>
+            <div style="font-size:11px;color:#888;margin-bottom:8px;">Recent Grad (Commerce) · Mode 3</div>
+            <div style="font-size:12px;color:#444;margin-bottom:8px;">Opened the widget, clicked "Set up Philled AI",
+              completed the 15-turn chat in the main app in one sitting. AI identified financial analyst as her best-fit
+              path. Now checks the widget weekly to see her stats and open the weekly report. Low anxiety — she knows
+              the AI is working.</div>
+            <div style="font-size:11px;color:#92400e;background:#fffbeb;padding:5px 8px;border-radius:6px;">Widget
+              usage: stats + notifications · App usage: assessment + weekly report</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="s1">
+        <div class="section-meta">02 — Architecture &amp; Reusability</div>
+        <h2>System Architecture</h2>
+        <p>Philled AI is built as a standalone product that <em>consumes</em> WorkInitiatives as its first platform
+          adapter. The adapter pattern is the key architectural decision — it means the same AI core, matching engine,
+          and application pipeline can be re-skinned for SEEK, LinkedIn, or any other job board in Phase 3+ with minimal
+          effort.</p>
+
+        <!-- ARCHITECTURE SVG -->
+        <svg width="100%" viewBox="0 0 840 510" xmlns="http://www.w3.org/2000/svg" style="margin:1rem 0;display:block;">
+          <defs>
+            <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+              orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
+            </marker>
+          </defs>
+
+          <!-- ROW 1: Platform Layer -->
+          <rect x="10" y="10" width="820" height="100" rx="12" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+          <text x="26" y="30" font-family="system-ui" font-size="11" font-weight="600" fill="#93c5fd"
+            letter-spacing=".06em">01 · PLATFORM LAYER</text>
+          <!-- Box: Widget -->
+          <rect x="30" y="40" width="170" height="58" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1" />
+          <text x="115" y="66" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#1e40af">Widget Embed</text>
+          <text x="115" y="83" text-anchor="middle" font-family="system-ui" font-size="11" fill="#3b82f6">Floating icon
+            · script tag</text>
+          <!-- Box: Next.js -->
+          <rect x="222" y="40" width="170" height="58" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1" />
+          <text x="307" y="66" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#1e40af">Next.js App</text>
+          <text x="307" y="83" text-anchor="middle" font-family="system-ui" font-size="11" fill="#3b82f6">philled
+            subdomain · SSR</text>
+          <!-- Box: API GW -->
+          <rect x="414" y="40" width="170" height="58" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1" />
+          <text x="499" y="66" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#1e40af">API Gateway</text>
+          <text x="499" y="83" text-anchor="middle" font-family="system-ui" font-size="11" fill="#3b82f6">Rate limiting
+            · CORS</text>
+          <!-- Box: Auth Bridge -->
+          <rect x="606" y="40" width="218" height="58" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1" />
+          <text x="715" y="66" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#1e40af">Auth Bridge</text>
+          <text x="715" y="83" text-anchor="middle" font-family="system-ui" font-size="11" fill="#3b82f6">JWT exchange ·
+            session mgmt</text>
+
+          <!-- Arrow 1→2 -->
+          <line x1="420" y1="110" x2="420" y2="130" stroke="#94a3b8" stroke-width="1" marker-end="url(#a1)" />
+
+          <!-- ROW 2: Core Services -->
+          <rect x="10" y="132" width="820" height="100" rx="12" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1" />
+          <text x="26" y="152" font-family="system-ui" font-size="11" font-weight="600" fill="#86efac"
+            letter-spacing=".06em">02 · CORE SERVICES</text>
+          <rect x="30" y="162" width="170" height="58" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1" />
+          <text x="115" y="188" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#065f46">Profile Service</text>
+          <text x="115" y="205" text-anchor="middle" font-family="system-ui" font-size="11" fill="#059669">Onboarding ·
+            CV parse</text>
+          <rect x="222" y="162" width="170" height="58" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1" />
+          <text x="307" y="188" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#065f46">AI / LLM Engine</text>
+          <text x="307" y="205" text-anchor="middle" font-family="system-ui" font-size="11" fill="#059669">Claude Sonnet
+            · RAG</text>
+          <rect x="414" y="162" width="170" height="58" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1" />
+          <text x="499" y="188" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#065f46">Match Engine</text>
+          <text x="499" y="205" text-anchor="middle" font-family="system-ui" font-size="11" fill="#059669">Hybrid vector
+            + structured</text>
+          <rect x="606" y="162" width="218" height="58" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1" />
+          <text x="715" y="188" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#065f46">Apply Service</text>
+          <text x="715" y="205" text-anchor="middle" font-family="system-ui" font-size="11" fill="#059669">Submit ·
+            notify · track</text>
+
+          <!-- Arrow 2→3 -->
+          <line x1="420" y1="232" x2="420" y2="252" stroke="#94a3b8" stroke-width="1" marker-end="url(#a1)" />
+
+          <!-- ROW 3: Data Layer -->
+          <rect x="10" y="254" width="820" height="100" rx="12" fill="#faf5ff" stroke="#e9d5ff" stroke-width="1" />
+          <text x="26" y="274" font-family="system-ui" font-size="11" font-weight="600" fill="#d8b4fe"
+            letter-spacing=".06em">03 · DATA LAYER</text>
+          <rect x="30" y="284" width="236" height="58" rx="8" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1" />
+          <text x="148" y="310" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#5b21b6">PostgreSQL + pgvector</text>
+          <text x="148" y="327" text-anchor="middle" font-family="system-ui" font-size="11" fill="#7c3aed">Primary DB ·
+            embeddings</text>
+          <rect x="284" y="284" width="218" height="58" rx="8" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1" />
+          <text x="393" y="310" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#5b21b6">Redis + SQS</text>
+          <text x="393" y="327" text-anchor="middle" font-family="system-ui" font-size="11" fill="#7c3aed">Cache ·
+            BullMQ · async jobs</text>
+          <rect x="520" y="284" width="175" height="58" rx="8" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1" />
+          <text x="607" y="310" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#5b21b6">S3 + CloudFront</text>
+          <text x="607" y="327" text-anchor="middle" font-family="system-ui" font-size="11" fill="#7c3aed">Resumes ·
+            exports · assets</text>
+          <rect x="713" y="284" width="111" height="58" rx="8" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1" />
+          <text x="768" y="310" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#5b21b6">Secrets Mgr</text>
+          <text x="768" y="327" text-anchor="middle" font-family="system-ui" font-size="11" fill="#7c3aed">Keys · JWT
+            secret</text>
+
+          <!-- Arrow 3→4 -->
+          <line x1="420" y1="354" x2="420" y2="374" stroke="#94a3b8" stroke-width="1" marker-end="url(#a1)" />
+
+          <!-- ROW 4: Adapters -->
+          <rect x="10" y="376" width="820" height="100" rx="12" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" />
+          <text x="26" y="396" font-family="system-ui" font-size="11" font-weight="600" fill="#d1d5db"
+            letter-spacing=".06em">04 · PLATFORM ADAPTERS — IPlatformAdapter interface</text>
+          <rect x="30" y="406" width="185" height="58" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.5" />
+          <text x="122" y="432" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#111">WorkInitiatives</text>
+          <text x="122" y="449" text-anchor="middle" font-family="system-ui" font-size="11" fill="#10b981">● Active —
+            Phase 1</text>
+          <rect x="235" y="406" width="170" height="58" rx="8" fill="#fff" stroke="#e5e7eb" stroke-width="1"
+            stroke-dasharray="4 3" />
+          <text x="320" y="432" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#666">SEEK</text>
+          <text x="320" y="449" text-anchor="middle" font-family="system-ui" font-size="11" fill="#f59e0b">● Phase
+            3+</text>
+          <rect x="425" y="406" width="170" height="58" rx="8" fill="#fff" stroke="#e5e7eb" stroke-width="1"
+            stroke-dasharray="4 3" />
+          <text x="510" y="432" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#666">Indeed / LinkedIn</text>
+          <text x="510" y="449" text-anchor="middle" font-family="system-ui" font-size="11" fill="#f59e0b">● Phase
+            3+</text>
+          <rect x="615" y="406" width="215" height="58" rx="8" fill="#fff" stroke="#e5e7eb" stroke-width="1"
+            stroke-dasharray="4 3" />
+          <text x="722" y="432" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#666">Custom BYO Platform</text>
+          <text x="722" y="449" text-anchor="middle" font-family="system-ui" font-size="11" fill="#94a3b8">● API +
+            webhook config</text>
+        </svg>
+
+        <h3>IPlatformAdapter Interface</h3>
+        <p>This is the reusability backbone. Any job platform that implements this interface can be plugged into the
+          Philled AI engine without touching core services.</p>
+        <pre>// packages/adapters/IPlatformAdapter.ts
+export interface IPlatformAdapter {
+  platformId: string;                           // 'workinitiatives' | 'seek' | 'indeed'
+  fetchJobs(filters: JobFilter): Promise&lt;Job[]&gt;;
+  fetchJob(id: string): Promise&lt;Job&gt;;
+  getCandidate(wiId: string): Promise&lt;Candidate&gt;;
+  submitApplication(payload: ApplicationPayload): Promise&lt;ApplicationResult&gt;;
+  getJobCategories(): Promise&lt;Category[]&gt;;
+  syncJobs(since: Date): Promise&lt;Job[]&gt;;        // incremental sync hook
+  validateToken(token: string): Promise&lt;User&gt;;  // platform-specific auth
+}
+
+// Example: WorkInitiatives adapter
+export class WorkInitiativesAdapter implements IPlatformAdapter {
+  platformId = 'workinitiatives';
+  constructor(private readonly config: WIConfig) {}
+
+  async fetchJobs(filters: JobFilter) {
+    const res = await this.config.wiApiClient.get('/api/jobs', { params: filters });
+    return res.data.map(this.normalizeJob);
+  }
+  // ... remaining implementation
+}</pre>
+      </section>
+
+      <!-- ═══════════════════════════════════════ SECTION 2 ════════════════════════ -->
+      </section>
+
+      <section class="section" id="s2">
+        <div class="section-meta">03 — Auth &amp; Identity</div>
+        <h2>JWT Auth Bridge</h2>
+        <p>Rather than sharing the raw JWT secret permanently, we implement a short-lived token exchange. The WI app
+          passes the user's JWT once; Philled AI validates it, then issues its own session. This isolates blast radius
+          if
+          either side is compromised.</p>
+
+        <div class="alert alert-warn">⚠ Never pass the JWT in URL params — it ends up in server logs, browser history,
+          and Referer headers. Use a POST body over HTTPS exclusively.</div>
+
+        <h3>Token Exchange Flow</h3>
+        <svg width="100%" viewBox="0 0 840 500" xmlns="http://www.w3.org/2000/svg"
+          style="margin:.75rem 0;display:block;">
+          <defs>
+            <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+              orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
+            </marker>
+          </defs>
+          <!-- Step boxes (left column: actor, right: notes) -->
+          <!-- Step 1 -->
+          <rect x="20" y="10" width="240" height="58" rx="8" fill="#f7f6f3" stroke="#e0ddd6" stroke-width="1" />
+          <text x="140" y="36" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#374151">1. WI App</text>
+          <text x="140" y="54" text-anchor="middle" font-family="system-ui" font-size="11" fill="#6b7280">User is
+            authenticated — JWT in cookie/header</text>
+          <text x="278" y="40" font-family="system-ui" font-size="11" fill="#9ca3af">User clicks floating Philled AI
+            icon</text>
+
+          <line x1="140" y1="68" x2="140" y2="88" stroke="#94a3b8" stroke-width="1" marker-end="url(#a2)" />
+
+          <!-- Step 2 -->
+          <rect x="20" y="90" width="240" height="58" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+          <text x="140" y="116" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#1e40af">2. Widget Script</text>
+          <text x="140" y="133" text-anchor="middle" font-family="system-ui" font-size="11" fill="#3b82f6">Reads JWT
+            from cookie or window.__WI_TOKEN</text>
+          <text x="278" y="120" font-family="system-ui" font-size="11" fill="#9ca3af">Widget opens postMessage
+            channel</text>
+          <text x="278" y="135" font-family="system-ui" font-size="11" fill="#9ca3af">No URL param exposure</text>
+
+          <line x1="140" y1="148" x2="140" y2="168" stroke="#94a3b8" stroke-width="1" marker-end="url(#a2)" />
+
+          <!-- Step 3 -->
+          <rect x="20" y="170" width="240" height="58" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+          <text x="140" y="196" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#1e40af">3. POST /auth/exchange</text>
+          <text x="140" y="213" text-anchor="middle" font-family="system-ui" font-size="11" fill="#3b82f6">Body: {
+            wiToken, platform: 'workinitiatives' }</text>
+          <text x="278" y="200" font-family="system-ui" font-size="11" fill="#9ca3af">HTTPS only — TLS 1.3</text>
+
+          <line x1="140" y1="228" x2="140" y2="248" stroke="#94a3b8" stroke-width="1" marker-end="url(#a2)" />
+
+          <!-- Step 4 -->
+          <rect x="20" y="250" width="240" height="58" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1" />
+          <text x="140" y="276" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#065f46">4. Auth Bridge Validates</text>
+          <text x="140" y="293" text-anchor="middle" font-family="system-ui" font-size="11" fill="#059669">Checks: sig,
+            iss, aud, exp, not-revoked</text>
+          <text x="278" y="275" font-family="system-ui" font-size="11" fill="#9ca3af">HS256 shared secret (Phase
+            1)</text>
+          <text x="278" y="290" font-family="system-ui" font-size="11" fill="#9ca3af">→ migrate to RS256 JWKS (Phase
+            2)</text>
+
+          <line x1="140" y1="308" x2="140" y2="328" stroke="#94a3b8" stroke-width="1" marker-end="url(#a2)" />
+
+          <!-- Step 5 -->
+          <rect x="20" y="330" width="240" height="58" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1" />
+          <text x="140" y="356" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#065f46">5. Issue Philled AI Tokens</text>
+          <text x="140" y="373" text-anchor="middle" font-family="system-ui" font-size="11" fill="#059669">15min access
+            + 7d refresh, set httpOnly cookies</text>
+          <text x="278" y="355" font-family="system-ui" font-size="11" fill="#9ca3af">Cookies scoped to
+            philled.workinitiatives.com.au</text>
+          <text x="278" y="370" font-family="system-ui" font-size="11" fill="#9ca3af">SameSite=Strict — no CSRF
+            risk</text>
+
+          <line x1="140" y1="388" x2="140" y2="408" stroke="#94a3b8" stroke-width="1" marker-end="url(#a2)" />
+
+          <!-- Step 6 -->
+          <rect x="20" y="410" width="240" height="58" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5" />
+          <text x="140" y="436" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="600"
+            fill="#1e40af">6. Philled AI Dashboard</text>
+          <text x="140" y="453" text-anchor="middle" font-family="system-ui" font-size="11" fill="#3b82f6">User sees
+            their profile + matched jobs</text>
+          <text x="278" y="435" font-family="system-ui" font-size="11" fill="#9ca3af">Pull WI profile data on first
+            login</text>
+          <text x="278" y="450" font-family="system-ui" font-size="11" fill="#9ca3af">Upsert to Philled AI
+            candidate_profiles table</text>
+        </svg>
+
+        <h3>Exchange Endpoint (Next.js Route Handler)</h3>
+        <pre>// app/api/auth/exchange/route.ts
+import { NextRequest, NextResponse } from 'next/server';
+import jwt from 'jsonwebtoken';
+
+export async function POST(req: NextRequest) {
+  const { wiToken, platform } = await req.json();
+
+  // 1. Validate WI JWT
+  const adapter = getPlatformAdapter(platform); // IPlatformAdapter
+  const wiUser = await adapter.validateToken(wiToken);
+
+  // 2. Upsert user in Philled AI DB
+  const philledUser = await db.upsertUser({
+    wiId: wiUser.id,
+    email: wiUser.email,
+    platform,
+  });
+
+  // 3. Issue Philled AI tokens
+  const accessToken = jwt.sign(
+    { sub: philledUser.id, platform },
+    process.env.PHILLED_JWT_SECRET!,
+    { expiresIn: '15m', issuer: 'philled.workinitiatives.com.au' }
+  );
+  const refreshToken = generateRefreshToken(philledUser.id);
+
+  const res = NextResponse.json({ success: true });
+  res.cookies.set('philled_access', accessToken, {
+    httpOnly: true, secure: true, sameSite: 'strict', maxAge: 900,
+  });
+  res.cookies.set('philled_refresh', refreshToken, {
+    httpOnly: true, secure: true, sameSite: 'strict', maxAge: 604800,
+  });
+  return res;
+}</pre>
+      </section>
+
+      <!-- ═══════════════════════════════════════ SECTION 3 ════════════════════════ -->
+      </section>
+
+      <section class="section" id="s3">
+        <div class="section-meta">04 — AI Layer — Vectors &amp; LLM</div>
+        <h2>Chatbot &amp; Vectorisation</h2>
+        <p>The AI layer has two responsibilities: <strong>conversational onboarding</strong> (gathering user intent,
+          preferences, work history via chat) and <strong>semantic matching</strong> (converting profiles and jobs into
+          vector embeddings for high-quality retrieval). These are separate concerns with different latency
+          requirements.</p>
+
+        <h3>What Gets Vectorised</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Entity</th>
+              <th>Embedding Input</th>
+              <th>Dimensions</th>
+              <th>Refresh Cadence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-blue">Candidate Profile</span></td>
+              <td>headline + summary + skills (joined) + work history titles + education</td>
+              <td>1536</td>
+              <td>On profile update</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-green">Job Listing</span></td>
+              <td>title + company + description + requirements + location + industry</td>
+              <td>1536</td>
+              <td>On import from WI</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-amber">Cover Letter Templates</span></td>
+              <td>Mode-specific prompt templates embedded for retrieval</td>
+              <td>1536</td>
+              <td>Manual, per release</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:12px;color:#888;">Embedding model: <code>text-embedding-3-large</code> (OpenAI) — 1536 dims,
+          best accuracy/cost balance. Vector storage: pgvector with <code>ivfflat</code> index and cosine distance.</p>
+
+        <h3>RAG Pipeline</h3>
+        <svg width="100%" viewBox="0 0 840 100" xmlns="http://www.w3.org/2000/svg"
+          style="margin:.75rem 0;display:block;">
+          <defs>
+            <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+              orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
+            </marker>
+          </defs>
+          <rect x="10" y="20" width="130" height="54" rx="8" fill="#f0fdf4" stroke="#bbf7d0" />
+          <text x="75" y="45" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="600"
+            fill="#065f46">User profile</text>
+          <text x="75" y="62" text-anchor="middle" font-family="system-ui" font-size="10" fill="#059669">Raw text
+            fields</text>
+          <line x1="140" y1="47" x2="166" y2="47" stroke="#94a3b8" stroke-width="1" marker-end="url(#a3)" />
+          <rect x="168" y="20" width="140" height="54" rx="8" fill="#dbeafe" stroke="#93c5fd" />
+          <text x="238" y="45" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="600"
+            fill="#1e40af">Embed</text>
+          <text x="238" y="62" text-anchor="middle" font-family="system-ui" font-size="10"
+            fill="#3b82f6">text-embedding-3-large</text>
+          <line x1="308" y1="47" x2="334" y2="47" stroke="#94a3b8" stroke-width="1" marker-end="url(#a3)" />
+          <rect x="336" y="20" width="140" height="54" rx="8" fill="#ede9fe" stroke="#c4b5fd" />
+          <text x="406" y="45" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="600"
+            fill="#5b21b6">pgvector ANN</text>
+          <text x="406" y="62" text-anchor="middle" font-family="system-ui" font-size="10" fill="#7c3aed">Top 100 job
+            matches</text>
+          <line x1="476" y1="47" x2="502" y2="47" stroke="#94a3b8" stroke-width="1" marker-end="url(#a3)" />
+          <rect x="504" y="20" width="150" height="54" rx="8" fill="#fef3c7" stroke="#fcd34d" />
+          <text x="579" y="45" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="600"
+            fill="#92400e">Score + Re-rank</text>
+          <text x="579" y="62" text-anchor="middle" font-family="system-ui" font-size="10" fill="#b45309">Structured +
+            LLM top 20</text>
+          <line x1="654" y1="47" x2="680" y2="47" stroke="#94a3b8" stroke-width="1" marker-end="url(#a3)" />
+          <rect x="682" y="20" width="148" height="54" rx="8" fill="#dcfce7" stroke="#86efac" />
+          <text x="756" y="45" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="600"
+            fill="#065f46">Ranked Results</text>
+          <text x="756" y="62" text-anchor="middle" font-family="system-ui" font-size="10" fill="#059669">With match
+            reasoning</text>
+        </svg>
+
+        <h3>Chatbot Behaviour Per Mode</h3>
+        <div class="grid-3">
+          <div class="card" style="border-top:3px solid #3b82f6;">
+            <div class="badge badge-blue" style="margin-bottom:8px;">Mode 1 · White Collar</div>
+            <p style="font-size:12px;margin-bottom:6px;">AI presents ranked job cards. User reviews each, can request
+              edits to AI-drafted cover letter, then explicitly approves submission.</p>
+            <p style="font-size:11px;color:#888;margin:0;"><strong>LLM calls:</strong> Cover letter generation + match
+              explanation. Cheap per interaction.</p>
+          </div>
+          <div class="card" style="border-top:3px solid #10b981;">
+            <div class="badge badge-green" style="margin-bottom:8px;">Mode 2 · Blue Collar</div>
+            <p style="font-size:12px;margin-bottom:6px;">One-time preference setup via chat. AI applies to all matching
+              jobs continuously. User gets a daily digest email. No per-application review.</p>
+            <p style="font-size:11px;color:#888;margin:0;"><strong>LLM calls:</strong> Batch cover letter generation.
+              High volume, lower per-letter cost via batching.</p>
+          </div>
+          <div class="card" style="border-top:3px solid #f59e0b;">
+            <div class="badge badge-amber" style="margin-bottom:8px;">Mode 3 · Career Start</div>
+            <p style="font-size:12px;margin-bottom:6px;">Deep assessment chat (10–15 turns). AI builds profile from
+              conversation, identifies aspirational and achievable roles, applies strategically, reports weekly.</p>
+            <p style="font-size:11px;color:#888;margin:0;"><strong>LLM calls:</strong> Highest per-user. Amortised cost
+              across 7-day session cycle.</p>
+          </div>
+        </div>
+
+        <h3>LLM Stack Recommendation</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Use Case</th>
+              <th>Model</th>
+              <th>Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Conversational chatbot</td>
+              <td><code>claude-sonnet-4-6</code></td>
+              <td>Best reasoning, multilingual, structured output via tool use</td>
+            </tr>
+            <tr>
+              <td>Bulk cover letter generation</td>
+              <td><code>claude-haiku-4-5</code></td>
+              <td>Fast, cheap, high volume — 10× cheaper per token</td>
+            </tr>
+            <tr>
+              <td>Match re-ranking (top 20)</td>
+              <td><code>claude-sonnet-4-6</code></td>
+              <td>Complex reasoning, detailed explanation generation</td>
+            </tr>
+            <tr>
+              <td>Embeddings</td>
+              <td><code>text-embedding-3-large</code> (OpenAI)</td>
+              <td>Best accuracy, 1536 dims, stable API</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ═══════════════════════════════════════ SECTION 4 ════════════════════════ -->
+      </section>
+
+      <section class="section" id="s12">
+        <div class="section-meta">05 — Chat System</div>
+        <h2>Chat Session Design</h2>
+        <p>Chat is the primary UX surface for Mode 1 job curation, Mode 2 criteria setup, and the Mode 3 career
+          assessment. Each mode has a distinct conversation contract — same infrastructure, different system prompts and
+          tool sets. The implementation uses <strong>Server-Sent Events (SSE)</strong> for streaming, Postgres for
+          durable message storage, and Redis for active session caching.</p>
+
+        <h3>Session Lifecycle</h3>
+        <div class="card">
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0;text-align:center;font-size:12px;">
+            <div style="padding:10px;background:#f7f6f3;border-radius:8px 0 0 8px;border-right:2px solid #e8e6e0;">
+              <div style="font-size:18px;margin-bottom:4px">🔐</div>
+              <strong>Auth check</strong><br /><span style="color:#888">JWT validated, user_id resolved</span>
+            </div>
+            <div style="padding:10px;background:#f7f6f3;border-right:2px solid #e8e6e0;">
+              <div style="font-size:18px;margin-bottom:4px">📋</div>
+              <strong>Session created</strong><br /><span style="color:#888">New row in chat_sessions; type set by
+                mode</span>
+            </div>
+            <div style="padding:10px;background:#f7f6f3;border-right:2px solid #e8e6e0;">
+              <div style="font-size:18px;margin-bottom:4px">💬</div>
+              <strong>Message turns</strong><br /><span style="color:#888">User → API → LLM stream → append to
+                session</span>
+            </div>
+            <div style="padding:10px;background:#f7f6f3;border-right:2px solid #e8e6e0;">
+              <div style="font-size:18px;margin-bottom:4px">🔧</div>
+              <strong>Tool calls</strong><br /><span style="color:#888">RAG lookups, job search, ticket create —
+                mid-stream</span>
+            </div>
+            <div style="padding:10px;background:#f7f6f3;border-radius:0 8px 8px 0;">
+              <div style="font-size:18px;margin-bottom:4px">✅</div>
+              <strong>Session closed</strong><br /><span style="color:#888">Persisted; profile updated if Mode 3</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>Streaming Architecture (SSE)</h3>
+        <p>The Next.js API route streams Claude's response token-by-token using a <code>ReadableStream</code> piped as
+          <code>text/event-stream</code>. The client accumulates chunks and renders them progressively. No WebSocket
+          overhead — SSE is unidirectional and simpler to manage behind ALB + CloudFront.
+        </p>
+        <pre>// app/api/chat/route.ts
+export async function POST(req: Request) {
+  const { sessionId, message } = await req.json();
+  const session = await getChatSession(sessionId);         // Redis first, Postgres fallback
+  const profile = await getCandidateProfile(session.userId);
+  const history = buildContextWindow(session.messages);    // sliding window — see below
+
+  const stream = await anthropic.messages.stream({
+    model: 'claude-sonnet-4-20250514',
+    max_tokens: 1024,
+    system: getSystemPrompt(session.type),                 // mode-specific system prompt
+    messages: [...history, { role: 'user', content: message }],
+    tools: getTools(session.type),                         // mode-specific tool set
+  });
+
+  // Persist user message immediately
+  await appendMessage(sessionId, { role: 'user', content: message });
+
+  const encoder = new TextEncoder();
+  const readable = new ReadableStream({
+    async start(controller) {
+      let assistantContent = '';
+      for await (const chunk of stream) {
+        if (chunk.type === 'content_block_delta' && chunk.delta.type === 'text_delta') {
+          assistantContent += chunk.delta.text;
+          controller.enqueue(encoder.encode(`data: ${JSON.stringify({ text: chunk.delta.text })}\n\n`));
+        }
+        if (chunk.type === 'message_stop') {
+          await appendMessage(sessionId, { role: 'assistant', content: assistantContent });
+          await invalidateRedisCache(sessionId);
+          controller.enqueue(encoder.encode('data: [DONE]\n\n'));
+          controller.close();
+        }
+      }
+    }
+  });
+
+  return new Response(readable, {
+    headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', 'Connection': 'keep-alive' }
+  });
+}</pre>
+
+        <h3>Context Window Management</h3>
+        <p>Claude Sonnet has a 200k token context window — but sending the full chat history on every turn is wasteful
+          and expensive. Philled AI uses a <strong>sliding window + pinned context</strong> strategy:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Slot</th>
+              <th>Content</th>
+              <th>Token Budget</th>
+              <th>Strategy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>System prompt</td>
+              <td>Mode persona + platform rules + user profile summary</td>
+              <td>~800 tokens</td>
+              <td>Always included, regenerated on profile update</td>
+            </tr>
+            <tr>
+              <td>Pinned context</td>
+              <td>Candidate profile JSON, active job matches (top 5)</td>
+              <td>~1,500 tokens</td>
+              <td>Always included as first user turn</td>
+            </tr>
+            <tr>
+              <td>Sliding window</td>
+              <td>Last N message turns</td>
+              <td>~6,000 tokens</td>
+              <td>Pop oldest pairs when budget exceeded</td>
+            </tr>
+            <tr>
+              <td>Tool results</td>
+              <td>RAG retrieved chunks, job details</td>
+              <td>~2,000 tokens</td>
+              <td>Injected inline when tool_use block returned</td>
+            </tr>
+            <tr>
+              <td>Current message</td>
+              <td>User's new input</td>
+              <td>~500 tokens</td>
+              <td>Always last</td>
+            </tr>
+          </tbody>
+        </table>
+        <pre>function buildContextWindow(messages: Message[], maxTokens = 6000): Message[] {
+  const pinned = messages.find(m => m.pinned);             // profile context always first
+  const rest = messages.filter(m => !m.pinned).slice(-40); // max 40 turns to start
+  let budget = maxTokens;
+  const windowed: Message[] = [];
+  for (let i = rest.length - 1; i >= 0; i--) {
+    const est = estimateTokens(rest[i].content);           // ~4 chars per token heuristic
+    if (budget - est < 0) break;
+    windowed.unshift(rest[i]);
+    budget -= est;
+  }
+  return pinned ? [pinned, ...windowed] : windowed;
+}</pre>
+
+        <h3>Tool Use (Function Calling)</h3>
+        <p>The LLM can call tools mid-conversation. Tools are registered per session type — Mode 3 gets the full set;
+          Mode 1 gets job search + cover letter only.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Modes</th>
+              <th>What it does</th>
+              <th>Async?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>search_jobs</code></td>
+              <td>1, 2, 3</td>
+              <td>Vector + structured search against jobs table; returns top 5 scored matches</td>
+              <td>No — inline</td>
+            </tr>
+            <tr>
+              <td><code>get_job_detail</code></td>
+              <td>1, 3</td>
+              <td>Fetches full job record by ID for deep cover letter generation</td>
+              <td>No — inline</td>
+            </tr>
+            <tr>
+              <td><code>generate_cover_letter</code></td>
+              <td>1, 2, 3</td>
+              <td>Calls Haiku with profile + job → returns draft; streams back to user in Mode 1</td>
+              <td>Yes — SQS in Mode 2</td>
+            </tr>
+            <tr>
+              <td><code>update_candidate_profile</code></td>
+              <td>3</td>
+              <td>Writes structured assessment output to candidate_profiles; triggers re-embedding</td>
+              <td>Yes — background</td>
+            </tr>
+            <tr>
+              <td><code>set_auto_apply_criteria</code></td>
+              <td>2</td>
+              <td>Persists criteria JSON to philled_users.preferences; arms the auto-apply worker</td>
+              <td>No — inline</td>
+            </tr>
+            <tr>
+              <td><code>submit_application</code></td>
+              <td>1, 3</td>
+              <td>After user approval — calls WorkInitiatives adapter, writes to applications table</td>
+              <td>Yes — confirms async</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Mode-Specific Chat Contracts</h3>
+        <div class="grid-3">
+          <div class="card">
+            <div class="badge badge-blue" style="margin-bottom:8px">Mode 1 — Job Curation</div>
+            <p style="font-size:12px;margin-bottom:6px"><strong>Session type:</strong> <code>curation</code></p>
+            <p style="font-size:12px;margin-bottom:6px"><strong>System prompt:</strong> "You are a career advisor
+              presenting curated job matches. Present each match as a structured card with match score and reasoning.
+              Ask for approval before generating a cover letter."</p>
+            <p style="font-size:12px;margin-bottom:0"><strong>Tools:</strong> search_jobs, get_job_detail,
+              generate_cover_letter, submit_application</p>
+            <p style="font-size:12px;margin-top:6px;color:#888"><strong>Max turns:</strong> unlimited / open-ended</p>
+          </div>
+          <div class="card">
+            <div class="badge badge-green" style="margin-bottom:8px">Mode 2 — Criteria Setup</div>
+            <p style="font-size:12px;margin-bottom:6px"><strong>Session type:</strong> <code>setup</code></p>
+            <p style="font-size:12px;margin-bottom:6px"><strong>System prompt:</strong> "You are a setup wizard.
+              Collect: role type, location preferences, salary floor, experience level, industries to exclude. Confirm
+              once then persist. Be concise."</p>
+            <p style="font-size:12px;margin-bottom:0"><strong>Tools:</strong> set_auto_apply_criteria</p>
+            <p style="font-size:12px;margin-top:6px;color:#888"><strong>Max turns:</strong> ~6–8 (ends after criteria
+              confirmed)</p>
+          </div>
+          <div class="card">
+            <div class="badge badge-amber" style="margin-bottom:8px">Mode 3 — Career Assessment</div>
+            <p style="font-size:12px;margin-bottom:6px"><strong>Session type:</strong> <code>assessment</code></p>
+            <p style="font-size:12px;margin-bottom:6px"><strong>System prompt:</strong> "You are a career counsellor
+              running a structured assessment. Ask about background, skills, work preferences, career goals. After 15
+              turns, output a structured career profile JSON and recommended job categories."</p>
+            <p style="font-size:12px;margin-bottom:0"><strong>Tools:</strong> update_candidate_profile, search_jobs,
+              generate_cover_letter, submit_application</p>
+            <p style="font-size:12px;margin-top:6px;color:#888"><strong>Max turns:</strong> 15 (enforced; triggers
+              profile build on turn 15)</p>
+          </div>
+        </div>
+
+        <h3>Persistence — chat_sessions Table</h3>
+        <pre>-- Already in schema (s5) — relevant fields called out here
+CREATE TABLE chat_sessions (
+  id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id       UUID NOT NULL REFERENCES philled_users(id),
+  session_type  TEXT NOT NULL CHECK (session_type IN ('curation','setup','assessment','support')),
+  messages      JSONB NOT NULL DEFAULT '[]',   -- [{role, content, tool_use?, tool_result?, pinned?, ts}]
+  turn_count    INT NOT NULL DEFAULT 0,
+  is_active     BOOLEAN NOT NULL DEFAULT true,
+  metadata      JSONB,                         -- mode-specific state: criteria draft, assessment progress, etc.
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);</pre>
+        <p>Redis cache key: <code>chat:session:{sessionId}</code> with a 30-minute TTL. On cache miss, hydrate from
+          Postgres. On session close or update, invalidate.</p>
+
+        <h3>Rate Limiting per Plan</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Plan</th>
+              <th>Chat sessions/day</th>
+              <th>Max turns/session</th>
+              <th>Streaming</th>
+              <th>Tool calls</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Free</td>
+              <td>3</td>
+              <td>10</td>
+              <td>✓</td>
+              <td>search_jobs only</td>
+            </tr>
+            <tr>
+              <td>Pro</td>
+              <td>20</td>
+              <td>Unlimited</td>
+              <td>✓</td>
+              <td>Full set</td>
+            </tr>
+            <tr>
+              <td>Unlimited</td>
+              <td>Unlimited</td>
+              <td>Unlimited</td>
+              <td>✓</td>
+              <td>Full set + priority queue</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Rate limit state is stored in Redis as a sliding window counter:
+          <code>ratelimit:chat:{userId}:{YYYY-MM-DD}</code> with a 24h TTL. Exceeded limits return a 429 with a
+          <code>Retry-After</code> header and a soft prompt to upgrade.
+        </p>
+
+        <div class="alert alert-warn">Mode 3 assessment sessions are exempt from the daily session limit but count as 15
+          turns against the turn budget. A user can only have one active assessment session at a time — enforced by
+          checking <code>is_active = true AND session_type = 'assessment'</code> before creation.</div>
+      </section>
+
+      <section class="section" id="s6">
+        <div class="section-meta">06 — Matching Algorithm</div>
+        <h2>Job-to-Candidate Matching Algorithm</h2>
+        <p>The matching pipeline is a <strong>three-phase funnel</strong>: cheap vector similarity to filter, structured
+          scoring to rank, and LLM re-ranking with reasoning for the final shortlist. Accuracy is prioritised over speed
+          — the process is async and results are cached.</p>
+
+        <h3>Three Phases</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>Method</th>
+              <th>Input → Output</th>
+              <th>Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-purple">Phase 1</span> Vector Pre-filter</td>
+              <td>pgvector cosine ANN search</td>
+              <td>Candidate embedding → Top 100 candidate-job pairs</td>
+              <td>~2–5ms per query, negligible</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-blue">Phase 2</span> Structured Scoring</td>
+              <td>Weighted multi-factor formula</td>
+              <td>100 pairs → Scored + ranked list, top 20</td>
+              <td>~50ms CPU, no API calls</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-green">Phase 3</span> LLM Re-rank</td>
+              <td>Claude Sonnet with full context</td>
+              <td>Top 20 → Final top 10 with reasoning</td>
+              <td>~$0.02–0.04 per user per run</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Phase 2: Weighted Scoring Formula</h3>
+        <pre>// packages/matching/scorer.ts
+export function calculateMatchScore(candidate: CandidateProfile, job: Job, vectorSimilarity: number): MatchScore {
+  const weights = {
+    semantic:   0.30,  // phase 1 vector cosine similarity
+    skills:     0.25,  // Jaccard index of skills vs requirements
+    experience: 0.20,  // years match within job's [min, max] range
+    location:   0.15,  // location overlap or remote flag
+    salary:     0.10,  // salary range intersection / union
+  };
+
+  const components = {
+    semantic:   vectorSimilarity,
+    skills:     jaccardSimilarity(candidate.skills, job.requirements),
+    experience: experienceScore(candidate.experienceYears, job.minExp, job.maxExp),
+    location:   locationScore(candidate.preferredLocations, job.location, job.isRemote),
+    salary:     salaryOverlap(candidate.salaryMin, candidate.salaryMax, job.salaryMin, job.salaryMax),
+  };
+
+  const total = Object.entries(weights).reduce(
+    (sum, [key, weight]) => sum + (components[key as keyof typeof components] * weight),
+    0
+  ) * 100;
+
+  const confidence: 'high' | 'medium' | 'low' =
+    total >= 80 ? 'high' : total >= 55 ? 'medium' : 'low';
+
+  return { total: Math.round(total * 10) / 10, components, confidence };
+}</pre>
+
+        <h3>Component Scoring Logic</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Weight</th>
+              <th>Algorithm</th>
+              <th>Edge Cases</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Semantic similarity</td>
+              <td>30%</td>
+              <td>pgvector <code>&lt;=&gt;</code> cosine distance</td>
+              <td>Normalised 0–1 directly from pgvector</td>
+            </tr>
+            <tr>
+              <td>Skills overlap</td>
+              <td>25%</td>
+              <td>Jaccard: |A∩B| / |A∪B|</td>
+              <td>Synonym expansion via embeddings (e.g. "JS" = "JavaScript")</td>
+            </tr>
+            <tr>
+              <td>Experience</td>
+              <td>20%</td>
+              <td>Gaussian decay from ideal midpoint</td>
+              <td>Overqualified penalised 30%; no max listed = open ceiling</td>
+            </tr>
+            <tr>
+              <td>Location</td>
+              <td>15%</td>
+              <td>Exact match = 1.0; same state = 0.6; remote = 1.0 if candidate accepts remote</td>
+              <td>Migration candidates: score based on visa status from WI profile</td>
+            </tr>
+            <tr>
+              <td>Salary range</td>
+              <td>10%</td>
+              <td>IoU (intersection over union) of salary ranges</td>
+              <td>Missing ranges score 0.5 (neutral, not penalised)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert alert-info">💡 Phase 3 LLM re-ranking uses the candidate's full profile + job description in a
+          single prompt. Claude produces a final ranking with per-job reasoning — this is what surfaces to the user as
+          "Why this job matched you."</div>
+      </section>
+
+      <!-- ═══════════════════════════════════════ SECTION 7 ════════════════════════ -->
+      </section>
+
+      <section class="section" id="s4">
+        <div class="section-meta">07 — Frontend</div>
+        <h2>Frontend Application (Next.js)</h2>
+        <p>The Philled AI frontend lives at <code>philled.workinitiatives.com.au</code>. It's a standalone Next.js app
+          using the App Router, React Server Components, and streaming. The WI app gets a lightweight embed script
+          (~12KB gzipped) that injects the floating trigger icon.</p>
+
+        <h3>App Router Structure</h3>
+        <pre>app/
+├── (auth)/
+│   ├── exchange/route.ts          # JWT exchange POST endpoint
+│   └── logout/route.ts
+├── (shell)/
+│   ├── layout.tsx                 # Auth guard + sidebar shell
+│   ├── dashboard/
+│   │   ├── page.tsx               # Matches overview
+│   │   ├── applications/page.tsx  # Application tracker
+│   │   └── settings/page.tsx      # Mode, preferences, subscription
+│   └── chat/
+│       ├── page.tsx               # AI chatbot (streaming)
+│       └── [sessionId]/page.tsx
+├── onboarding/
+│   ├── mode/page.tsx              # Mode selection (1/2/3)
+│   ├── profile/page.tsx           # Profile builder or CV upload
+│   └── preferences/page.tsx      # Location, salary, availability
+└── api/
+    ├── auth/exchange/route.ts
+    ├── chat/route.ts              # Streaming LLM endpoint
+    ├── jobs/route.ts              # Paginated matched jobs
+    ├── applications/route.ts      # Application CRUD
+    └── webhooks/
+        └── wi-sync/route.ts  # Receive job sync webhooks
+
+packages/
+├── adapters/                      # IPlatformAdapter implementations
+├── ai/                            # LLM client, prompt templates
+├── matching/                      # Scoring algorithms
+└── db/                            # Drizzle ORM schema + queries</pre>
+
+        <h3>Widget Embed Script</h3>
+        <p>Drop this single script tag into the WI app's <code>&lt;body&gt;</code>. It lazy-loads the full widget JS
+          only when the icon is clicked.</p>
+        <pre>&lt;!-- In workinitiatives.com.au WI templates --&gt;
+&lt;script
+  src="https://philled.workinitiatives.com.au/widget.js"
+  data-platform="workinitiatives"
+  data-position="bottom-right"
+  data-theme="auto"
+  data-token-source="cookie:wi_auth_token"
+  defer
+&gt;&lt;/script&gt;</pre>
+
+        <h3>Widget Architecture (widget.js)</h3>
+        <pre>// Tiny vanilla JS (~12KB gzipped), no framework dependencies
+(function() {
+  const config = {
+    platform: document.currentScript.dataset.platform,
+    position: document.currentScript.dataset.position,
+    tokenSource: document.currentScript.dataset.tokenSource,
+    baseUrl: 'https://philled.workinitiatives.com.au',
+  };
+
+  // Inject floating button
+  const btn = document.createElement('button');
+  btn.id = 'philled-trigger';
+  btn.setAttribute('aria-label', 'Open Philled AI job assistant');
+  btn.style.cssText = `position:fixed;bottom:24px;right:24px;width:56px;height:56px;
+    border-radius:50%;background:#1d4ed8;border:none;cursor:pointer;z-index:99999;
+    box-shadow:0 4px 20px rgba(0,0,0,.2);`;
+  document.body.appendChild(btn);
+
+  btn.addEventListener('click', async () => {
+    // Read JWT from configured source (cookie, localStorage, or window global)
+    const token = getTokenFromSource(config.tokenSource);
+    if (!token) { window.location.href = '/login'; return; }
+
+    // Exchange token via secure POST — opens Philled AI in modal overlay
+    const overlay = createOverlay();
+    const iframe = document.createElement('iframe');
+    iframe.src = `${config.baseUrl}/onboarding?platform=${config.platform}`;
+    iframe.style.cssText = 'width:100%;height:100%;border:none;';
+    overlay.appendChild(iframe);
+    document.body.appendChild(overlay);
+
+    // Pass token via postMessage after iframe loads
+    iframe.addEventListener('load', () => {
+      iframe.contentWindow.postMessage({ type: 'PHILLED_TOKEN', token }, config.baseUrl);
+    });
+  });
+})();</pre>
+      </section>
+
+      <!-- ═══════════════════════════════════════ SECTION 5 ════════════════════════ -->
+      </section>
+
+      <section class="section" id="s5">
+        <div class="section-meta">08 — Data &amp; Sync</div>
+        <h2>Database Design &amp; Sync</h2>
+        <p>Philled AI runs its own PostgreSQL instance with the <code>pgvector</code> extension for embedding storage.
+          The WI DB is never written to directly — we only sync read-relevant data inbound. This maintains clean
+          ownership boundaries.</p>
+
+        <h3>Core Tables</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Table</th>
+              <th>Key Columns</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Work_initiatives_users</code></td>
+              <td><code>id, WI_user_id, email, platform, synced_at</code></td>
+              <td>Mirror of WI user record. Read-only. Upserted on every login.</td>
+            </tr>
+            <tr>
+              <td><code>philled_users</code></td>
+              <td><code>id, WI_user_id FK, mode, plan, onboarding_done, preferences JSONB</code></td>
+              <td>Philled AI-native user state. Mode: <code>review | autopilot | career_start</code>.</td>
+            </tr>
+            <tr>
+              <td><code>candidate_profiles</code></td>
+              <td>
+                <code>id, user_id FK, skills TEXT[], experience_years, work_history JSONB[], salary_min/max, embedding vector(1536)</code>
+              </td>
+              <td>Rich profile built from CV parse + chat. Indexed with ivfflat for ANN search.</td>
+            </tr>
+            <tr>
+              <td><code>jobs</code></td>
+              <td>
+                <code>id, WI_job_id, platform, title, company, description, requirements TEXT[], location, is_remote, salary_min/max, job_type, industry, embedding vector(1536), posted_at, expires_at, is_active</code>
+              </td>
+              <td>Synced from WI. Raw data preserved in <code>raw_data JSONB</code>. Indexed by active + posted_at
+                and ivfflat.</td>
+            </tr>
+            <tr>
+              <td><code>applications</code></td>
+              <td>
+                <code>id, user_id FK, job_id FK, mode, status, match_score DECIMAL, match_breakdown JSONB, cover_letter, ai_reasoning, user_approved, applied_at, WI_application_id, outcome</code>
+              </td>
+              <td>Full lifecycle of each application. <code>WI_application_id</code> links back after submission.
+              </td>
+            </tr>
+            <tr>
+              <td><code>chat_sessions</code></td>
+              <td><code>id, user_id FK, messages JSONB[], session_type, created_at, updated_at</code></td>
+              <td>Full chat history preserved for re-hydration and analytics.</td>
+            </tr>
+            <tr>
+              <td><code>sync_log</code></td>
+              <td><code>id, entity_type, entity_id, operation, status, error, synced_at</code></td>
+              <td>Audit trail for all inbound sync operations. Essential for debugging missed jobs.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Key Indexes</h3>
+        <pre>-- Embedding similarity search (ANN — approximate nearest neighbour)
+CREATE INDEX ON candidate_profiles USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100);
+CREATE INDEX ON jobs USING ivfflat (embedding vector_cosine_ops) WITH (lists = 200);
+
+-- Active job lookup (used in every matching query)
+CREATE INDEX ON jobs (is_active, posted_at DESC);
+CREATE INDEX ON jobs (platform, WI_job_id);  -- for upsert conflict detection
+
+-- Application tracking
+CREATE INDEX ON applications (user_id, status);
+CREATE INDEX ON applications (job_id, applied_at DESC);</pre>
+
+        <h3>Sync Strategy</h3>
+        <div class="grid-2">
+          <div class="card">
+            <div class="badge badge-blue" style="margin-bottom:8px;">Jobs Sync</div>
+            <p style="font-size:13px;margin-bottom:4px;"><strong>Mechanism:</strong> WI app fires a webhook on job
+              create/update/expire → SQS → Sync Worker → upsert to <code>jobs</code> table → trigger embedding job.</p>
+            <p style="font-size:12px;color:#888;margin:0;"><strong>Fallback:</strong> Scheduled polling every 15 minutes
+              via <code>syncJobs(since: lastSyncAt)</code>. Jobs re-embedded only when <code>description</code> or
+              <code>requirements</code> change (hash comparison).
+            </p>
+          </div>
+          <div class="card">
+            <div class="badge badge-green" style="margin-bottom:8px;">Candidate Sync</div>
+            <p style="font-size:13px;margin-bottom:4px;"><strong>Mechanism:</strong> Full profile pull on first
+              Philled AI login. WI profile updates fire a webhook → trigger re-embedding of candidate profile.</p>
+            <p style="font-size:12px;color:#888;margin:0;"><strong>Philled AI-enriched fields</strong> (skills extracted
+              from chat, career goals) are never overwritten by WI sync — they live only in
+              <code>candidate_profiles</code>.
+            </p>
+          </div>
+        </div>
+
+        <h3>Database ERD</h3>
+        <div class="mermaid-wrap" id="erd-container">
+          <div id="erd-diagram"
+            style="min-height:200px;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:13px;">
+            Loading schema diagram…</div>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════ SECTION 6 ════════════════════════ -->
+      </section>
+
+      <section class="section" id="s7">
+        <div class="section-meta">09 — Infrastructure</div>
+        <h2>AWS Architecture</h2>
+        <p>All services run in <strong>ap-southeast-2 (Sydney)</strong> for Australian latency and data sovereignty
+          compliance. ECS Fargate is chosen over Lambda for predictable cost and persistent connection pools (Redis,
+          PostgreSQL).</p>
+
+        <h3>Services Map</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>AWS Component</th>
+              <th>Config</th>
+              <th>Est. AUD/mo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>DNS + routing</td>
+              <td>Route 53</td>
+              <td>philled.workinitiatives.com.au alias</td>
+              <td>~$2</td>
+            </tr>
+            <tr>
+              <td>CDN + static</td>
+              <td>CloudFront + S3</td>
+              <td>Origin: ALB; behaviours for /widget.js (6hr cache)</td>
+              <td>~$25</td>
+            </tr>
+            <tr>
+              <td>Load balancing</td>
+              <td>Application Load Balancer</td>
+              <td>HTTP/2, sticky sessions for SSR</td>
+              <td>~$25</td>
+            </tr>
+            <tr>
+              <td>Next.js App</td>
+              <td>ECS Fargate (2 tasks)</td>
+              <td>0.5 vCPU / 1GB — scale 2→10 on CPU >60%</td>
+              <td>~$80</td>
+            </tr>
+            <tr>
+              <td>API Service (Fastify)</td>
+              <td>ECS Fargate (2–4 tasks)</td>
+              <td>1 vCPU / 2GB — scale on queue depth</td>
+              <td>~$120</td>
+            </tr>
+            <tr>
+              <td>AI Worker</td>
+              <td>ECS Fargate (0→N tasks)</td>
+              <td>2 vCPU / 4GB — scale to 0 when idle</td>
+              <td>~$80 avg</td>
+            </tr>
+            <tr>
+              <td>Sync Worker</td>
+              <td>ECS Fargate (1 task)</td>
+              <td>0.25 vCPU / 0.5GB — always on</td>
+              <td>~$15</td>
+            </tr>
+            <tr>
+              <td>Primary DB</td>
+              <td>RDS PostgreSQL 16 + pgvector</td>
+              <td>db.t3.medium → r6g.large at scale. Multi-AZ Phase 2</td>
+              <td>~$90</td>
+            </tr>
+            <tr>
+              <td>Cache + queues</td>
+              <td>ElastiCache Redis 7 (Valkey)</td>
+              <td>cache.t3.micro → cache.r6g.large. BullMQ queues</td>
+              <td>~$55</td>
+            </tr>
+            <tr>
+              <td>Async messaging</td>
+              <td>SQS (3 queues)</td>
+              <td>sync-jobs, embedding-queue, application-queue</td>
+              <td>~$5</td>
+            </tr>
+            <tr>
+              <td>Document storage</td>
+              <td>S3</td>
+              <td>Resumes, cover letter exports, chat logs</td>
+              <td>~$10</td>
+            </tr>
+            <tr>
+              <td>Secrets</td>
+              <td>Secrets Manager</td>
+              <td>JWT secrets, LLM API keys, DB creds rotation</td>
+              <td>~$5</td>
+            </tr>
+            <tr>
+              <td>Observability</td>
+              <td>CloudWatch + X-Ray</td>
+              <td>Dashboards, trace sampling 10%</td>
+              <td>~$20</td>
+            </tr>
+            <tr>
+              <td>CI/CD</td>
+              <td>CodePipeline + CodeBuild + ECR</td>
+              <td>GitHub trigger → test → build → deploy</td>
+              <td>~$15</td>
+            </tr>
+            <tr>
+              <td><strong>LLM API (variable)</strong></td>
+              <td>Anthropic API + OpenAI Embeddings</td>
+              <td>Depends on active user volume</td>
+              <td>~$350–600</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="metric-val">~$550</div>
+            <div class="metric-label">AUD/mo infra (launch)</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">~$950</div>
+            <div class="metric-label">AUD/mo all-in (launch)</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">ap-se-2</div>
+            <div class="metric-label">Region (Sydney)</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">Multi-AZ</div>
+            <div class="metric-label">Phase 2 DB HA</div>
+          </div>
+        </div>
+
+        <h3>ECS Task Architecture</h3>
+        <pre># docker-compose.infra.yml (dev parity for local)
+services:
+  nextjs:
+    image: philled-nextjs:latest
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      PHILLED_JWT_SECRET: ${PHILLED_JWT_SECRET}
+
+  api:
+    image: philled-api:latest     # Fastify service, owns all data mutations
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+
+  ai-worker:
+    image: philled-ai-worker:latest   # Processes embedding-queue + application-queue
+    scale: 0                           # Scales to 0 in ECS when queue depth = 0
+
+  sync-worker:
+    image: philled-sync-worker:latest  # Polls WI API + processes sync-jobs queue
+    restart: always</pre>
+      </section>
+
+      <!-- ═══════════════════════════════════════ SECTION 8 ════════════════════════ -->
+      </section>
+
+      <section class="section" id="s16">
+        <div class="section-meta">10 — Alternative Architecture</div>
+        <h2>Alternative: Vercel / Next.js / Supabase</h2>
+        <p>The primary stack is AWS (ECS Fargate, RDS, ElastiCache, SQS). This is a direct comparison of an alternative
+          using <strong>Vercel + Supabase</strong> for teams that want less infrastructure overhead. Same product. Same
+          team. Same AI layer. Only the hosting and data platform differ.</p>
+
+        <h3>Architecture Diagram</h3>
+        <div class="mermaid-wrap" style="padding:20px 16px;overflow-x:auto;">
+          <svg width="100%" viewBox="0 0 840 480" xmlns="http://www.w3.org/2000/svg"
+            style="display:block;min-width:600px;">
+            <defs>
+              <marker id="va" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5"
+                orient="auto-start-reverse">
+                <path d="M2 1L8 5L2 9" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
+              </marker>
+              <marker id="vb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5"
+                orient="auto-start-reverse">
+                <path d="M2 1L8 5L2 9" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" />
+              </marker>
+            </defs>
+
+            <!-- ── ROW 1: USER + WI SITE ───────────────────────────── -->
+            <rect x="10" y="10" width="135" height="54" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+            <text x="77" y="33" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="600"
+              fill="#15803d">User Browser</text>
+            <text x="77" y="51" text-anchor="middle" font-family="system-ui" font-size="10"
+              fill="#16a34a">workinitiatives.com.au</text>
+
+            <rect x="165" y="10" width="155" height="54" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5" />
+            <text x="242" y="33" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="600"
+              fill="#92400e">Widget CDN</text>
+            <text x="242" y="51" text-anchor="middle" font-family="system-ui" font-size="10" fill="#92400e">widget.js ·
+              Vercel Edge · &lt;12KB</text>
+
+            <rect x="340" y="10" width="190" height="54" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5" />
+            <text x="435" y="33" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="600"
+              fill="#92400e">WorkInitiatives DB</text>
+            <text x="435" y="51" text-anchor="middle" font-family="system-ui" font-size="10" fill="#92400e">Direct read
+              access · PostgreSQL</text>
+
+            <!-- arrows row 1 -->
+            <line x1="145" y1="37" x2="163" y2="37" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#va)" />
+            <line x1="320" y1="37" x2="338" y2="37" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#vb)" />
+
+            <!-- ── ROW 2: VERCEL ───────────────────────────────────────── -->
+            <rect x="10" y="90" width="820" height="140" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" />
+            <text x="24" y="108" font-family="system-ui" font-size="10" font-weight="700" fill="#15803d"
+              letter-spacing=".07em">VERCEL — ap-southeast-2 (Sydney)</text>
+
+            <!-- Next.js App -->
+            <rect x="28" y="116" width="185" height="98" rx="8" fill="#dcfce7" stroke="#86efac" />
+            <text x="120" y="139" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700"
+              fill="#15803d">Next.js App</text>
+            <text x="120" y="157" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">SSR · App
+              Router</text>
+            <text x="120" y="172" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">Route
+              Handlers (API)</text>
+            <text x="120" y="187" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">SSE
+              streaming · Auth bridge</text>
+            <text x="120" y="203" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">Admin panel
+              (/admin/*)</text>
+
+            <!-- Vercel KV -->
+            <rect x="230" y="116" width="145" height="98" rx="8" fill="#dcfce7" stroke="#86efac" />
+            <text x="302" y="139" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700"
+              fill="#15803d">Vercel KV</text>
+            <text x="302" y="157" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">Upstash
+              Redis</text>
+            <text x="302" y="172" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">Chat
+              session cache</text>
+            <text x="302" y="187" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">Rate limit
+              counters</text>
+            <text x="302" y="203" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">30-min TTL
+              per session</text>
+
+            <!-- Vercel Cron -->
+            <rect x="392" y="116" width="155" height="98" rx="8" fill="#dcfce7" stroke="#86efac" />
+            <text x="469" y="139" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700"
+              fill="#15803d">Vercel Cron</text>
+            <text x="469" y="157" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">Sync worker
+              (every 15 min)</text>
+            <text x="469" y="172" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">Embedding
+              job trigger</text>
+            <text x="469" y="187" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">Mode 2
+              auto-apply loop</text>
+            <text x="469" y="203" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">Max 1/min
+              frequency</text>
+
+            <!-- Vercel Storage / CDN -->
+            <rect x="564" y="116" width="250" height="98" rx="8" fill="#dcfce7" stroke="#86efac" />
+            <text x="689" y="139" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700"
+              fill="#15803d">Vercel Edge + Analytics</text>
+            <text x="689" y="157" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">Global CDN
+              · Static asset delivery</text>
+            <text x="689" y="172" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">Vercel
+              Analytics (traffic, core web vitals)</text>
+            <text x="689" y="187" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">Environment
+              Variables (secrets)</text>
+            <text x="689" y="203" text-anchor="middle" font-family="system-ui" font-size="10" fill="#166534">Preview
+              deployments per PR</text>
+
+            <!-- ── ROW 3: SUPABASE ─────────────────────────────────────── -->
+            <rect x="10" y="255" width="820" height="140" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+            <text x="24" y="273" font-family="system-ui" font-size="10" font-weight="700" fill="#1d4ed8"
+              letter-spacing=".07em">SUPABASE — ap-southeast-2 (Sydney)</text>
+
+            <!-- PostgreSQL + pgvector -->
+            <rect x="28" y="281" width="215" height="98" rx="8" fill="#dbeafe" stroke="#93c5fd" />
+            <text x="135" y="304" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700"
+              fill="#1e40af">PostgreSQL + pgvector</text>
+            <text x="135" y="322" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">All
+              relational tables</text>
+            <text x="135" y="337" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">1536-dim
+              vector embeddings</text>
+            <text x="135" y="352" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">IVFFlat ANN
+              index (built-in)</text>
+            <text x="135" y="367" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">PgBouncer
+              connection pooling</text>
+
+            <!-- Edge Functions -->
+            <rect x="260" y="281" width="175" height="98" rx="8" fill="#dbeafe" stroke="#93c5fd" />
+            <text x="347" y="304" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700"
+              fill="#1e40af">Edge Functions</text>
+            <text x="347" y="322" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">Webhook
+              receivers</text>
+            <text x="347" y="337" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">DB trigger
+              handlers</text>
+            <text x="347" y="352" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">Auth event
+              callbacks</text>
+            <text x="347" y="367" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">Airwallex
+              webhook</text>
+
+            <!-- pg_cron + Realtime -->
+            <rect x="452" y="281" width="175" height="98" rx="8" fill="#dbeafe" stroke="#93c5fd" />
+            <text x="539" y="304" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700"
+              fill="#1e40af">pg_cron + Realtime</text>
+            <text x="539" y="322" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">Job queue
+              via DB rows</text>
+            <text x="539" y="337" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">Scheduled
+              embedding sweep</text>
+            <text x="539" y="352" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">Realtime
+              change events</text>
+            <text x="539" y="367" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">Replaces
+              SQS queues</text>
+
+            <!-- Supabase Storage -->
+            <rect x="644" y="281" width="175" height="98" rx="8" fill="#dbeafe" stroke="#93c5fd" />
+            <text x="731" y="304" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700"
+              fill="#1e40af">Storage + Studio</text>
+            <text x="731" y="322" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">Cover
+              letters, resumes, exports</text>
+            <text x="731" y="337" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">CDN-backed
+              file delivery</text>
+            <text x="731" y="352" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">Supabase
+              Studio (DB admin UI)</text>
+            <text x="731" y="367" text-anchor="middle" font-family="system-ui" font-size="10" fill="#1e3a8a">Dashboard +
+              observability</text>
+
+            <!-- ── ROW 4: AI LAYER ─────────────────────────────────────── -->
+            <rect x="10" y="418" width="820" height="52" rx="10" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.5" />
+            <text x="24" y="436" font-family="system-ui" font-size="10" font-weight="700" fill="#7c3aed"
+              letter-spacing=".07em">AI LAYER — unchanged from primary architecture</text>
+            <rect x="28" y="442" width="175" height="22" rx="5" fill="#ede9fe" stroke="#c4b5fd" />
+            <text x="115" y="457" text-anchor="middle" font-family="system-ui" font-size="10" font-weight="600"
+              fill="#6d28d9">Claude Sonnet / Haiku</text>
+            <rect x="218" y="442" width="175" height="22" rx="5" fill="#ede9fe" stroke="#c4b5fd" />
+            <text x="305" y="457" text-anchor="middle" font-family="system-ui" font-size="10" font-weight="600"
+              fill="#6d28d9">OpenAI Embeddings</text>
+            <rect x="408" y="442" width="175" height="22" rx="5" fill="#ede9fe" stroke="#c4b5fd" />
+            <text x="495" y="457" text-anchor="middle" font-family="system-ui" font-size="10" font-weight="600"
+              fill="#6d28d9">Airwallex (billing · AUD)</text>
+            <rect x="598" y="442" width="222" height="22" rx="5" fill="#ede9fe" stroke="#c4b5fd" />
+            <text x="709" y="457" text-anchor="middle" font-family="system-ui" font-size="10" font-weight="600"
+              fill="#6d28d9">AWS SES (email) · Sentry (errors)</text>
+
+            <!-- ── VERTICAL CONNECTORS ─────────────────────────────────── -->
+            <!-- Widget → Next.js -->
+            <line x1="242" y1="64" x2="242" y2="82" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" />
+            <line x1="242" y1="82" x2="120" y2="82" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" />
+            <line x1="120" y1="82" x2="120" y2="114" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#va)" />
+
+            <!-- Next.js → PostgreSQL -->
+            <line x1="120" y1="214" x2="120" y2="243" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" />
+            <line x1="120" y1="243" x2="135" y2="243" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" />
+            <line x1="135" y1="243" x2="135" y2="279" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#va)" />
+
+            <!-- Vercel Cron → pg_cron -->
+            <line x1="469" y1="214" x2="469" y2="243" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" />
+            <line x1="469" y1="243" x2="539" y2="243" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" />
+            <line x1="539" y1="243" x2="539" y2="279" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#va)" />
+
+            <!-- WI DB → PostgreSQL -->
+            <line x1="435" y1="64" x2="435" y2="82" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4,2" />
+            <line x1="435" y1="82" x2="135" y2="82" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4,2" />
+            <line x1="135" y1="82" x2="135" y2="86" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4,2" />
+            <line x1="135" y1="246" x2="135" y2="279" stroke="#f59e0b" stroke-width="0.8" stroke-dasharray="4,2"
+              marker-end="url(#vb)" />
+
+            <!-- Next.js → AI layer -->
+            <line x1="302" y1="214" x2="302" y2="243" stroke="#c4b5fd" stroke-width="1.2" stroke-dasharray="3,2" />
+            <line x1="302" y1="243" x2="495" y2="243" stroke="#c4b5fd" stroke-width="1.2" stroke-dasharray="3,2" />
+            <line x1="495" y1="243" x2="495" y2="416" stroke="#c4b5fd" stroke-width="1.2" stroke-dasharray="3,2"
+              marker-end="url(#va)" />
+          </svg>
+        </div>
+
+        <h3>Stack Mapping</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Concern</th>
+              <th>Primary — AWS</th>
+              <th>Alternative — Vercel / Supabase</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>App hosting</td>
+              <td>ECS Fargate (Docker, ap-se-2)</td>
+              <td>Vercel (Edge Network — Sydney region available)</td>
+            </tr>
+            <tr>
+              <td>API layer</td>
+              <td>Separate Fastify service on ECS</td>
+              <td>Next.js Route Handlers — same repo, no separate service</td>
+            </tr>
+            <tr>
+              <td>Database</td>
+              <td>RDS PostgreSQL 16 + pgvector extension</td>
+              <td>Supabase PostgreSQL — pgvector built-in, no setup</td>
+            </tr>
+            <tr>
+              <td>Auth bridge</td>
+              <td>Custom JWT endpoint on ECS</td>
+              <td>Same logic as a Vercel Route Handler — identical code</td>
+            </tr>
+            <tr>
+              <td>Background workers</td>
+              <td>ECS Fargate workers — always on, reliable</td>
+              <td>Vercel Cron Jobs + Supabase Edge Functions — cold starts, 1/min max frequency</td>
+            </tr>
+            <tr>
+              <td>Job queue</td>
+              <td>AWS SQS — reliable delivery guarantees</td>
+              <td>Supabase Realtime + <code>pg_cron</code> — simpler but less robust</td>
+            </tr>
+            <tr>
+              <td>Cache</td>
+              <td>ElastiCache Redis (Valkey)</td>
+              <td>Vercel KV (Upstash Redis) — same API, managed</td>
+            </tr>
+            <tr>
+              <td>File storage</td>
+              <td>S3 + CloudFront</td>
+              <td>Supabase Storage + Vercel CDN</td>
+            </tr>
+            <tr>
+              <td>Secrets</td>
+              <td>AWS Secrets Manager</td>
+              <td>Vercel Environment Variables (encrypted at rest)</td>
+            </tr>
+            <tr>
+              <td>CI/CD</td>
+              <td>CodePipeline + CodeBuild + ECR</td>
+              <td>Vercel Git integration — push to deploy, zero config</td>
+            </tr>
+            <tr>
+              <td>Monitoring</td>
+              <td>CloudWatch + X-Ray + Sentry</td>
+              <td>Vercel Analytics + Supabase Dashboard + Sentry</td>
+            </tr>
+            <tr>
+              <td>Vector search (pgvector now, external later)</td>
+              <td>Manual extension setup on RDS; Pinecone/Qdrant via adapter</td>
+              <td>pgvector built into Supabase with SDK support; same adapter path to Pinecone/Qdrant</td>
+            </tr>
+            <tr>
+              <td>AU data residency</td>
+              <td>ap-southeast-2 (Sydney) — full compliance</td>
+              <td>ap-southeast-2 (Sydney) ✅ — Supabase supports Sydney as a named region (<code>ap-southeast-2</code>);
+                Vercel has Sydney edge nodes. Both achieve AU data residency.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Speed, Maintainability &amp; Cost</h3>
+        <div class="grid-3">
+
+          <div class="card">
+            <div class="badge badge-green" style="margin-bottom:8px;">🚀 Speed to First Deploy</div>
+            <p style="font-size:13px;margin-bottom:10px;">Vercel/Supabase wins clearly. A working deployment with DB,
+              auth, and SSE streaming takes <strong>hours, not weeks</strong>. Supabase Studio gives instant DB
+              visibility. Vercel's git integration means there's no pipeline to configure — push and it's live.</p>
+            <p style="font-size:13px;margin-bottom:0;">AWS Phase 0 involves VPC, subnets, security groups, ECS cluster,
+              task definitions, ALB, ECR, CodePipeline, and ACM certs. It's well-understood but genuinely takes 1–2
+              weeks to get right.</p>
+          </div>
+
+          <div class="card">
+            <div class="badge badge-blue" style="margin-bottom:8px;">🔧 Ongoing Maintenance</div>
+            <p style="font-size:13px;margin-bottom:10px;">Vercel/Supabase is lower maintenance day-to-day — no Fargate
+              task definitions to update, no ECS service deploys, no ALB rule management. Both platforms handle
+              patching, TLS, and scaling transparently.</p>
+            <p style="font-size:13px;margin-bottom:0;">The tradeoff: <strong>Vercel Cron</strong> (max 1/min, cold
+              starts) is meaningfully weaker than a persistent ECS sync worker for the job embedding pipeline. If the
+              sync worker needs to process bursts of new listings quickly, SQS + ECS is more reliable.</p>
+          </div>
+
+          <div class="card">
+            <div class="badge badge-amber" style="margin-bottom:8px;">💰 Infrastructure Cost</div>
+            <div style="font-size:13px;">
+              <div style="margin-bottom:10px;">
+                <div style="font-weight:600;margin-bottom:4px;">Vercel / Supabase (launch)</div>
+                <table style="margin:0;font-size:12px;">
+                  <tr>
+                    <td style="padding:3px 8px 3px 0;color:#555;">Vercel Pro</td>
+                    <td style="padding:3px 0;font-weight:600;">~$20/mo</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:3px 8px 3px 0;color:#555;">Supabase Pro</td>
+                    <td style="padding:3px 0;font-weight:600;">~$25/mo</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:3px 8px 3px 0;color:#555;">Vercel KV + storage</td>
+                    <td style="padding:3px 0;font-weight:600;">~$15/mo</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:3px 8px 3px 0;color:#555;">LLM APIs</td>
+                    <td style="padding:3px 0;font-weight:600;">~$350–600/mo</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:3px 8px 3px 0;border-top:1px solid #f0ede8;font-weight:600;">Total</td>
+                    <td style="padding:3px 0;font-weight:700;border-top:1px solid #f0ede8;">~AUD $600–800/mo</td>
+                  </tr>
+                </table>
+              </div>
+              <div>
+                <div style="font-weight:600;margin-bottom:4px;">AWS (launch)</div>
+                <table style="margin:0;font-size:12px;">
+                  <tr>
+                    <td style="padding:3px 8px 3px 0;color:#555;">ECS + ALB + misc</td>
+                    <td style="padding:3px 0;font-weight:600;">~$320/mo</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:3px 8px 3px 0;color:#555;">RDS + ElastiCache</td>
+                    <td style="padding:3px 0;font-weight:600;">~$145/mo</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:3px 8px 3px 0;color:#555;">LLM APIs</td>
+                    <td style="padding:3px 0;font-weight:600;">~$350–600/mo</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:3px 8px 3px 0;border-top:1px solid #f0ede8;font-weight:600;">Total</td>
+                    <td style="padding:3px 0;font-weight:700;border-top:1px solid #f0ede8;">~AUD $950/mo</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-warn">⚠️ Vercel becomes expensive fast at scale. Function invocations, bandwidth, and KV
+          reads are billed per-unit — predictable on AWS, variable on Vercel. Past ~200k active users, AWS becomes the
+          cheaper option. Supabase also has connection limits on managed plans that require pgBouncer config as DB
+          concurrency grows.</div>
+
+        <h3>The Call</h3>
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>Choose AWS</th>
+              <th>Choose Vercel / Supabase</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Data residency</strong></td>
+              <td>ap-southeast-2 (Sydney) — always on AWS</td>
+              <td>ap-southeast-2 (Sydney) ✅ — Supabase has Sydney as a named region; Vercel has Sydney edge nodes. Both
+                achieve AU compliance.</td>
+            </tr>
+            <tr>
+              <td><strong>Background jobs</strong></td>
+              <td>Persistent workers, reliable queue semantics</td>
+              <td>Cron + Edge Functions — acceptable for low-frequency tasks</td>
+            </tr>
+            <tr>
+              <td><strong>Scale trajectory</strong></td>
+              <td>Better past 200k users</td>
+              <td>Better under 100k users</td>
+            </tr>
+            <tr>
+              <td><strong>DevOps bandwidth</strong></td>
+              <td>Needs 1–2 weeks dedicated setup + ongoing care</td>
+              <td>Near-zero — platform manages infra</td>
+            </tr>
+            <tr>
+              <td><strong>Hybrid path</strong></td>
+              <td colspan="2">Start on Vercel/Supabase to validate fast. Migrate compute to ECS once scale and data
+                residency become hard requirements. Codebase is identical — only the deployment target changes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section" id="s14">
+        <div class="section-meta">11 — White Label &amp; Integrations</div>
+        <h2>Philled AI as a Platform</h2>
+        <p>Philled AI was architected from day one with the <code>IPlatformAdapter</code> interface at its core. That
+          decision has a second payoff beyond multi-job-board support: <strong>the entire product can be white-labelled
+            and deployed for any job platform, recruitment agency, or talent marketplace</strong> with a new adapter and
+          a branding config file — no changes to the AI engine, matching algorithm, or chat system.</p>
+
+        <div class="alert alert-green">Philled AI is not just a feature for workinitiatives.com.au. It is a licensable
+          AI
+          layer that can sit on top of any talent platform that has an API.</div>
+
+        <h3>How White Labelling Works</h3>
+        <div class="grid-2">
+          <div class="card">
+            <h4>What changes per tenant</h4>
+            <ul style="font-size:13px;margin:0">
+              <li>Brand colours, logo, domain (<code>ai.clientplatform.com</code>)</li>
+              <li>Platform adapter (their job API → <code>IPlatformAdapter</code>)</li>
+              <li>System prompt persona name and tone</li>
+              <li>Pricing config (they set their own subscription tiers)</li>
+              <li>Email templates and digest branding</li>
+              <li>Feature flags (which modes are enabled per tenant)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>What stays shared (core engine)</h4>
+            <ul style="font-size:13px;margin:0">
+              <li>AI matching algorithm (vector pre-filter → structured score → LLM re-rank)</li>
+              <li>Chat session architecture and streaming infrastructure</li>
+              <li>Embedding pipeline and pgvector store</li>
+              <li>Cover letter generation (Haiku)</li>
+              <li>Auth bridge pattern (tenant configures their own JWT schema)</li>
+              <li>AWS infrastructure (tenant isolation via schema or subdomain)</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Tenant Isolation Strategy</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Approach</th>
+              <th>Isolation level</th>
+              <th>Cost</th>
+              <th>Best for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Schema isolation</strong> (recommended for launch)</td>
+              <td>Postgres schema per tenant (<code>tenant_workinitiatives</code>, <code>tenant_seekclone</code>)</td>
+              <td>Low — shared RDS instance</td>
+              <td>Up to ~20 tenants on shared infra</td>
+            </tr>
+            <tr>
+              <td><strong>Subdomain + env isolation</strong></td>
+              <td>Separate ECS task set + Redis namespace + S3 prefix per tenant</td>
+              <td>Medium — slightly higher Fargate cost</td>
+              <td>Tenants with custom SLAs or compliance needs</td>
+            </tr>
+            <tr>
+              <td><strong>Dedicated deployment</strong></td>
+              <td>Full separate AWS stack per enterprise tenant</td>
+              <td>High — full infra clone</td>
+              <td>Enterprise/government clients, strict data residency</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Integration Patterns for Other Apps</h3>
+        <div class="grid-3">
+          <div class="card">
+            <div style="font-size:20px;margin-bottom:8px">🔗</div>
+            <div class="badge badge-blue" style="margin-bottom:6px">Widget Embed</div>
+            <p style="font-size:12px;margin:0">A single <code>&lt;script&gt;</code> tag drops the floating Philled AI
+              icon onto any existing web app. The host app passes the user JWT via <code>window.__PLATFORM_TOKEN</code>.
+              Zero backend changes required on the host side.</p>
+            <pre style="font-size:11px;margin-top:8px">&lt;script
+  src="https://cdn.Philled AI.com/widget.js"
+  data-tenant="seekclone"
+  data-token-source="window.__TOKEN"
+  data-position="bottom-right"&gt;
+&lt;/script&gt;</pre>
+          </div>
+          <div class="card">
+            <div style="font-size:20px;margin-bottom:8px">🔌</div>
+            <div class="badge badge-green" style="margin-bottom:6px">REST API</div>
+            <p style="font-size:12px;margin:0">Headless mode — any app can call the Philled AI API directly. Match jobs,
+              generate cover letters, submit applications, open chat sessions. The platform builds its own UI; Philled
+              AI
+              is the intelligence layer underneath.</p>
+            <pre style="font-size:11px;margin-top:8px">POST /api/v1/match
+Authorization: Bearer {tenant_api_key}
+{
+  "candidateId": "...",
+  "limit": 10,
+  "rerank": true
+}</pre>
+          </div>
+          <div class="card">
+            <div style="font-size:20px;margin-bottom:8px">📦</div>
+            <div class="badge badge-amber" style="margin-bottom:6px">npm Package (Phase 4+)</div>
+            <p style="font-size:12px;margin:0">A <code>@Philled AI/react</code> component library ships pre-built job
+              cards, chat widget, and application tracker. Drop them into any React or Next.js app. Styled via CSS
+              variables — fully themeable to client brand.</p>
+            <pre style="font-size:11px;margin-top:8px">import { PhilledChat, JobCard }
+  from '@Philled AI/react';
+
+&lt;PhilledChat
+  tenantId="seekclone"
+  mode="curation"
+  theme={brandTokens}
+/&gt;</pre>
+          </div>
+        </div>
+
+        <h3>Target White-Label Verticals</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Vertical</th>
+              <th>Adapter complexity</th>
+              <th>Modes most relevant</th>
+              <th>Estimated ACV</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Job platforms (AU/NZ) — regional and niche job boards</td>
+              <td>Low — standard job listing API</td>
+              <td>Mode 1, Mode 2</td>
+              <td>AUD $2–5k/mo</td>
+            </tr>
+            <tr>
+              <td>Recruitment agencies / staffing firms</td>
+              <td>Medium — ATS integration (Bullhorn, JobAdder)</td>
+              <td>Mode 1, Mode 3</td>
+              <td>AUD $3–8k/mo</td>
+            </tr>
+            <tr>
+              <td>Migration &amp; visa consultants</td>
+              <td>Medium — custom job categories + visa mapping</td>
+              <td>Mode 3 heavy</td>
+              <td>AUD $1–3k/mo</td>
+            </tr>
+            <tr>
+              <td>University career centres</td>
+              <td>Low — often have simple job boards</td>
+              <td>Mode 3 only</td>
+              <td>AUD $500–1.5k/mo</td>
+            </tr>
+            <tr>
+              <td>Government employment services</td>
+              <td>High — WI APIs, compliance requirements</td>
+              <td>Mode 3, Mode 2</td>
+              <td>AUD $10–30k/mo</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>White Label Revenue Model</h3>
+        <div class="grid-2">
+          <div class="card">
+            <div class="badge badge-purple" style="margin-bottom:8px">Platform Licence Fee</div>
+            <p style="font-size:13px;margin:0">Flat monthly fee for access to the Philled AI engine. Covers infra,
+              updates, and support SLA. Tenant sets their own end-user pricing and keeps that revenue. <strong>AUD
+                $1,500–5,000/mo</strong> depending on user volume and isolation tier.</p>
+          </div>
+          <div class="card">
+            <div class="badge badge-blue" style="margin-bottom:8px">Usage-Based Add-on</div>
+            <p style="font-size:13px;margin:0">Per-application or per-LLM-call metering for high-volume tenants.
+              Transparent cost pass-through of Anthropic + OpenAI usage at a small margin. Keeps the base licence low
+              and scales with tenant success.</p>
+          </div>
+        </div>
+
+        <h3>Adapter Implementation — Adding a New Platform</h3>
+        <p>Adding a new tenant takes a new file implementing <code>IPlatformAdapter</code> and a tenant config entry.
+          The core engine never changes.</p>
+        <pre>// packages/adapters/seek-clone/index.ts
+import type { IPlatformAdapter, Job, Candidate } from '@Philled AI/core';
+
+export class SeekCloneAdapter implements IPlatformAdapter {
+  constructor(private readonly apiKey: string) {}
+
+  async fetchJobs(params): Promise<Job[]> {
+    const res = await fetch('https://api.seekclone.com.au/jobs', {
+      headers: { Authorization: `Bearer ${this.apiKey}` }
+    });
+    return (await res.json()).jobs.map(this.normalise);
+  }
+
+  async submitApplication(jobId, candidateId, coverLetter): Promise<string> {
+    // POST to SeekClone's application endpoint
+    // Returns their application reference ID
+  }
+
+  private normalise(raw: any): Job {
+    return {
+      id: raw.listing_id,
+      title: raw.position_title,
+      company: raw.employer_name,
+      description: raw.full_description,
+      // ... map their schema → Philled AI Job schema
+    };
+  }
+}
+</pre>
+        <pre>// tenant-config.ts — one entry per white-label client
+export const tenants = {
+  'seek-clone': {
+    name: 'SeekClone',
+    adapter: SeekCloneAdapter,
+    domain: 'ai.seekclone.com.au',
+    modes: ['curation', 'auto-apply'],
+    brand: { primary: '#e84393', logo: '/logos/seekclone.svg' },
+    dbSchema: 'tenant_seekclone',
+  }
+};</pre>
+
+        <div class="alert alert-info">The white-label path is a Phase 3+ play — it requires tenant management UI,
+          billing isolation, and the npm package. But the architectural foundation (adapter pattern, schema isolation,
+          feature flags) should be built from Phase 0 to avoid expensive retrofitting.</div>
+      </section>
+
+      <section class="section" id="s10">
+        <div class="section-meta">12 — Monetisation</div>
+        <h2>Pricing Model</h2>
+
+        <div class="alert alert-warn">⚠️ <strong>CTO Decision Required:</strong> Specific pricing has intentionally not
+          been set. The tier structure, feature gates, and frequency caps below define <em>what</em> each plan offers —
+          the CTO should decide the price points, or whether to launch fully free to drive initial adoption before
+          monetising. All billing infrastructure supports any pricing configuration via a single config change.</div>
+
+        <p>The recommended model is <strong>freemium with three tiers</strong>. Free drives top-of-funnel adoption on
+          the WorkInitiatives platform. The mid tier captures active job seekers. The top tier captures high-frequency
+          users and career starters on Mode 3. Optionally, everything could launch free and paywalls introduced
+          post-traction — the infrastructure supports this with a feature-flag toggle per user.</p>
+
+        <h3>Tier Structure — Models, Features &amp; Limits</h3>
+        <div class="grid-3">
+          <div class="pricing-card">
+            <div class="price-name">Starter</div>
+            <div style="margin:.35rem 0 .5rem;"><span class="badge badge-gray">Entry tier</span></div>
+            <p style="font-size:12px;color:#888;margin:.25rem 0 .75rem;">Drives platform adoption. Enough AI to
+              demonstrate value, not enough to replace a paid plan.</p>
+            <div style="background:#f7f6f3;border-radius:8px;padding:10px;margin-bottom:10px;font-size:12px;">
+              <div style="font-weight:600;color:#333;margin-bottom:6px;">AI Model</div>
+              <div style="color:#555;">Embedding: <code>text-embedding-3-large</code> (matching only)<br />Chat:
+                <code>claude-haiku-4-5</code> (lightweight)<br />Cover letters: Haiku — template-assisted
+              </div>
+            </div>
+            <div style="background:#f7f6f3;border-radius:8px;padding:10px;margin-bottom:10px;font-size:12px;">
+              <div style="font-weight:600;color:#333;margin-bottom-6px;">Frequency &amp; Limits</div>
+              <div style="color:#555;margin-top:4px;">Applications: <strong>N/month</strong> (CTO to set)<br />Chat
+                sessions: <strong>N/day</strong><br />Matching: Standard queue (no priority)<br />Email digest: None
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>Mode 1 only (review &amp; approve)</li>
+              <li>AI job matching (vector only, no LLM re-rank)</li>
+              <li>Basic cover letter generation</li>
+              <li>Profile import from WI</li>
+              <li>Application tracker (read only)</li>
+            </ul>
+          </div>
+
+          <div class="pricing-card featured">
+            <div style="margin-bottom:8px;"><span class="badge badge-blue">Recommended primary tier</span></div>
+            <div class="price-name">Active</div>
+            <div style="margin:.35rem 0 .5rem;"><span class="badge badge-blue">Mid tier</span></div>
+            <p style="font-size:12px;color:#888;margin:.25rem 0 .75rem;">For candidates actively seeking roles. Full AI
+              assist with human approval gate.</p>
+            <div style="background:#eff6ff;border-radius:8px;padding:10px;margin-bottom:10px;font-size:12px;">
+              <div style="font-weight:600;color:#1e40af;margin-bottom:6px;">AI Model</div>
+              <div style="color:#1e3a8a;">Embedding: <code>text-embedding-3-large</code><br />Chat:
+                <code>claude-sonnet-4-6</code> (full quality)<br />Cover letters: Sonnet — personalised per
+                job<br />Matching: Full 3-phase (vector + structured + LLM re-rank)
+              </div>
+            </div>
+            <div style="background:#eff6ff;border-radius:8px;padding:10px;margin-bottom:10px;font-size:12px;">
+              <div style="font-weight:600;color:#1e40af;margin-bottom:4px;">Frequency &amp; Limits</div>
+              <div style="color:#1e3a8a;margin-top:4px;">Applications: <strong>N/month</strong> (CTO to set)<br />Chat
+                sessions: <strong>N/day</strong><br />Matching: Priority queue<br />Email digest: Daily (Mode 2)</div>
+            </div>
+            <ul class="feature-list">
+              <li>Mode 1 + Mode 2 (auto-apply)</li>
+              <li>LLM match re-ranking + reasoning display</li>
+              <li>Personalised AI cover letters (Sonnet)</li>
+              <li>Application outcome tracking + analytics</li>
+              <li>Daily digest email (Mode 2)</li>
+              <li>Criteria management (Mode 2 auto-pilot)</li>
+              <li>Profile strength scoring</li>
+            </ul>
+          </div>
+
+          <div class="pricing-card">
+            <div class="price-name">Autopilot</div>
+            <div style="margin:.35rem 0 .5rem;"><span class="badge badge-purple">Top tier</span></div>
+            <p style="font-size:12px;color:#888;margin:.25rem 0 .75rem;">Full AI takeover. For career starters, frequent
+              movers, or anyone who wants zero effort.</p>
+            <div style="background:#faf5ff;border-radius:8px;padding:10px;margin-bottom:10px;font-size:12px;">
+              <div style="font-weight:600;color:#5b21b6;margin-bottom:6px;">AI Model</div>
+              <div style="color:#4c1d95;">Embedding: <code>text-embedding-3-large</code><br />Chat:
+                <code>claude-sonnet-4-6</code> (all interactions)<br />Cover letters: Sonnet — fully
+                autonomous<br />Assessment: Sonnet — 15-turn career counsellor<br />Reports: Sonnet — weekly narrative
+                synthesis
+              </div>
+            </div>
+            <div style="background:#faf5ff;border-radius:8px;padding:10px;margin-bottom:10px;font-size:12px;">
+              <div style="font-weight:600;color:#5b21b6;margin-bottom:4px;">Frequency &amp; Limits</div>
+              <div style="color:#4c1d95;margin-top:4px;">Applications: <strong>Unlimited</strong><br />Chat sessions:
+                <strong>Unlimited</strong><br />Matching: Priority + re-embedding on profile update<br />Email digest:
+                Daily + Weekly report
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>All 3 modes including Mode 3 (Career Start)</li>
+              <li>Career assessment chat (15 turns)</li>
+              <li>Interview prep AI module (post-application)</li>
+              <li>Weekly career insights report (Sonnet)</li>
+              <li>Resume builder + PDF export</li>
+              <li>Employer response tracking</li>
+              <li>Profile auto-update from assessment output</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Pricing Decision Framework for CTO</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Consideration</th>
+              <th>Go Free (all tiers)</th>
+              <th>Freemium (recommended)</th>
+              <th>Paid from day one</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Adoption speed</td>
+              <td>Fastest — zero friction</td>
+              <td>Fast — free tier onboards users</td>
+              <td>Slowest — payment barrier</td>
+            </tr>
+            <tr>
+              <td>Revenue timing</td>
+              <td>Delayed — monetise after traction</td>
+              <td>From launch, grows with upgrades</td>
+              <td>Immediate but smaller user base</td>
+            </tr>
+            <tr>
+              <td>LLM cost risk</td>
+              <td>High — unlimited Sonnet use is expensive at scale</td>
+              <td>Manageable — Haiku on free, Sonnet on paid</td>
+              <td>Covered by revenue from day one</td>
+            </tr>
+            <tr>
+              <td>Best for WI platform</td>
+              <td>If WI subsidises the product as a platform feature</td>
+              <td>If Philled AI is an independent revenue line</td>
+              <td>If targeting enterprise/recruiter buyers only</td>
+            </tr>
+            <tr>
+              <td>Infrastructure change to switch</td>
+              <td>One config flag per user</td>
+              <td>—</td>
+              <td>One config flag per user</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Billing Infrastructure</h3>
+        <p>Airwallex handles all subscription billing in AUD. The integration uses Payment Intents for initial
+          subscription creation and webhooks for ongoing lifecycle events. The plan amount is configuration — changing
+          price is a single env var update, not a code change.</p>
+        <pre>// Subscription creation (amount is config-driven — CTO sets the value)
+const intent = await airwallex.paymentIntents.create({
+  amount: config.plans[plan].amountCents,  // set in env / config, not hardcoded
+  currency: 'AUD',
+  merchant_order_id: `sub_${userId}_${Date.now()}`,
+  descriptor: 'Philled AI',
+  metadata: { userId, plan },
+});
+
+// Webhook handler for subscription lifecycle
+const events = {
+  'payment_intent.succeeded':    handlePaymentSuccess,       // activate plan
+  'subscription.cancelled':      handleSubscriptionCancelled, // downgrade to starter
+  'payment_intent.payment_failed': handlePaymentFailed,      // send retry email via SES
+};</pre>
+
+        <div class="alert alert-green">💡 Enterprise tier (recruiters / employers): bulk candidate processing, API
+          access, ATS integration. Natural up-sell — WorkInitiatives already serves the employer side. Pricing and scope
+          to be determined by CTO once core product is validated.</div>
+      </section>
+
+      <!-- ═══════════════════════════════════════ SECTION 11 ════════════════════════ -->
+      </section>
+
+      <section class="section" id="s8">
+        <div class="section-meta">13 — Delivery Timeline</div>
+        <h2>Timeline</h2>
+        <p>20-week delivery plan in 4 phases, each with a shippable milestone. Weeks are calendar weeks from kickoff.
+          Resources assumed: 2 full-stack engineers + you (technical lead / architecture decisions).</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Phase</th>
+              <th>Weeks</th>
+              <th>Deliverables</th>
+              <th>Risk</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-gray">Phase 0</span><br><strong>Foundation</strong></td>
+              <td>~0.5</td>
+              <td>
+                AWS account setup (ap-se-2), VPC, ECR, RDS with pgvector, Secrets Manager.<br>
+                Monorepo scaffold (Turborepo), Docker configs, CI/CD pipeline (CodePipeline).<br>
+                Domain setup: <code>philled.workinitiatives.com.au</code> + SSL cert (ACM).
+              </td>
+              <td>Low</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-blue">Phase 1</span><br><strong>Auth + Profile</strong></td>
+              <td>~0.5</td>
+              <td>
+                JWT auth bridge — token exchange endpoint + widget script.<br>
+                WorkInitiatives adapter (IPlatformAdapter) — job + candidate sync.<br>
+                WI DB sync pipeline (webhooks + polling fallback) → SQS → sync worker.<br>
+                Onboarding flow: mode select, profile build, preferences. Basic dashboard.
+              </td>
+              <td>Medium — depends on WI API availability + JWT secret handoff timing</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-green">Phase 2</span><br><strong>AI Core</strong></td>
+              <td>~1-2</td>
+              <td>
+                Embedding pipeline: OpenAI embeddings → pgvector for all jobs + candidates.<br>
+                Chatbot (Mode 1 + Mode 3): streaming Claude integration, session management.<br>
+                Matching engine: all 3 phases (vector, structured, LLM re-rank).<br>
+                Cover letter generation + Mode 2 autopilot loop.<br>
+                Application submission via WorkInitiatives adapter.
+              </td>
+              <td>High — LLM accuracy, embedding quality, latency targets need tuning</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-amber">Phase 3</span><br><strong>Polish + Monetisation</strong></td>
+              <td>~1</td>
+              <td>
+                Pricing gates — Free / Pro / Unlimited tiers. Application rate limiting per plan.<br>
+                Airwallex subscription integration — payment intents, webhooks, plan management.<br>
+                Email notifications (SES) — daily digest (Mode 2), weekly reports (Mode 3).<br>
+                Analytics dashboard for admins. Error monitoring (Sentry).
+              </td>
+              <td>Medium — Airwallex webhook reliability, payment edge cases</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-purple">Phase 4</span><br><strong>Beta Launch</strong></td>
+              <td>~1-1.5</td>
+              <td>
+                Closed beta: 500 users (across all 3 modes). Feedback loop + LLM prompt tuning.<br>
+                Load testing (k6): 500 concurrent users, matching latency &lt; 3s p95.<br>
+                Privacy audit: Australian Privacy Act compliance, data deletion flow.
+              </td>
+              <td>Low — feature-complete by now, execution risk only</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-red">Phase 5</span><br><strong>GA + Scale</strong></td>
+              <td>~1</td>
+              <td>
+                General availability launch. RDS Multi-AZ, ElastiCache cluster mode enabled.<br>
+                SEEK adapter planning begins. Employer-side dashboard scoping.
+              </td>
+              <td>Low</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ═══════════════════════════════════════ SECTION 9 ════════════════════════ -->
+      </section>
+
+      <section class="section" id="s11">
+        <div class="section-meta">14 — Recommendations</div>
+        <h2>Additional Suggestions</h2>
+
+        <div class="suggestion sug-green">
+          <div class="sug-title">Australian Privacy Act (APA 1988) Compliance from Day 1</div>
+          <div class="sug-body">Philled AI collects sensitive employment data. Implement: explicit consent collection on
+            onboarding, right-to-erasure endpoint (<code>DELETE /api/me</code> → hard delete all Philled AI data), data
+            residency in ap-southeast-2, and privacy policy linked before profile creation. A GDPR-equivalent approach
+            is the right starting point.</div>
+        </div>
+
+        <div class="suggestion sug-blue">
+          <div class="sug-title">AI Transparency Disclosure on Applications</div>
+          <div class="sug-body">Append a footer to all AI-generated applications: "This application was assisted by
+            Philled AI." This is both ethically correct and a marketing opportunity. Some employers will actively prefer
+            AI-assisted, well-structured applications over rushed manual ones.</div>
+        </div>
+
+        <div class="suggestion sug-purple">
+          <div class="sug-title">Employer-Side Dashboard (Phase 4 Product)</div>
+          <div class="sug-body">Philled AI applications will be consistently higher quality and better targeted than
+            unassisted applications. Give employers a separate view: "X% of applicants from Philled AI users have match
+            scores above 80." This becomes a premium employer upsell and a network moat — employers prefer Philled AI
+            candidates.</div>
+        </div>
+
+        <div class="suggestion sug-amber">
+          <div class="sug-title">Resume Builder + CV Parse Integration</div>
+          <div class="sug-body">Use Claude to parse uploaded CVs (PDF → structured JSON) during onboarding. This reduces
+            friction significantly — users don't need to fill in 40 form fields. Then offer a resume builder that
+            optimises the CV for the specific jobs the user is applying to. High perceived value, medium implementation
+            cost.</div>
+        </div>
+
+        <div class="suggestion sug-green">
+          <div class="sug-title">Interview Prep AI Module (Phase 3)</div>
+          <div class="sug-body">After an application is submitted, trigger an interview prep flow: "You applied to
+            Senior PM at Lendlease. Here are 8 likely interview questions based on the JD + your profile." Users
+            practice answers in chat. Claude evaluates clarity, specificity, and STAR format. Massive value-add for
+            Unlimited tier.</div>
+        </div>
+
+        <div class="suggestion sug-blue">
+          <div class="sug-title">Multi-Platform Expansion (Phase 3+)</div>
+          <div class="sug-body">The adapter pattern built in Phase 1 means adding any external job board is a new
+            adapter file + their API credentials. Philled AI becomes platform-agnostic by Phase 3. The real product is
+            the AI matching engine, not just a WorkInitiatives feature. This is the SaaS moat — charge per platform or
+            offer a unified plan that applies across multiple boards simultaneously.</div>
+        </div>
+
+        <div class="suggestion sug-purple">
+          <div class="sug-title">Observability: Application Success Rate Analytics</div>
+          <div class="sug-body">Track outcome data: applications submitted → shortlisted → interviewed → hired. Feed
+            this data back into the matching algorithm as a label signal. Over time, the match engine improves from
+            outcome data — jobs where Mode 2 users get shortlisted get higher future weights. This is a genuine
+            competitive moat that grows with user volume.</div>
+        </div>
+
+        <div class="suggestion sug-amber">
+          <div class="sug-title">Push Notifications via PWA</div>
+          <div class="sug-body">Implement the Next.js app as a PWA. Push notifications for: "New jobs matching your
+            profile just posted (7 jobs)", "Employer viewed your application", "Interview request received." This
+            dramatically increases retention and daily active engagement, particularly for Mode 2 and Mode 3 users who
+            rely on the AI to act autonomously.</div>
+        </div>
+      </section>
+
+      <div style="padding:2rem 0;text-align:center;font-size:12px;color:#aaa;">Philled AI · Architecture Plan v0.3 ·
+        April 2026 · Confidential</div>
+
+      <script type="module">
+        import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+
+        const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        await document.fonts.ready;
+
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'base',
+          fontFamily: 'system-ui, -apple-system, sans-serif',
+          themeVariables: {
+            darkMode: dark,
+            fontSize: '13px',
+            fontFamily: 'system-ui, -apple-system, sans-serif',
+            lineColor: dark ? '#6b7280' : '#9ca3af',
+            textColor: dark ? '#e5e7eb' : '#374151',
+            primaryColor: dark ? '#1e3a5f' : '#dbeafe',
+            primaryTextColor: dark ? '#93c5fd' : '#1e40af',
+            primaryBorderColor: dark ? '#3b82f6' : '#93c5fd',
+            edgeLabelBackground: dark ? '#1f2937' : '#f9fafb',
+          },
+        });
+
+        // ERD Diagram
+        try {
+          const erdSrc = `erDiagram
+    WI_USERS ||--|| PHILLED_USERS : "has"
+    PHILLED_USERS ||--o{ CANDIDATE_PROFILES : "has"
+    PHILLED_USERS ||--o{ APPLICATIONS : "submits"
+    PHILLED_USERS ||--o{ CHAT_SESSIONS : "has"
+    JOBS ||--o{ APPLICATIONS : "receives"
+    CANDIDATE_PROFILES {
+      uuid id PK
+      uuid user_id FK
+      text headline
+      text_arr skills
+      int experience_years
+      vector embedding_1536
+    }
+    PHILLED_USERS {
+      uuid id PK
+      uuid wi_user_id FK
+      varchar mode
+      varchar plan
+      bool onboarding_done
+    }
+    JOBS {
+      uuid id PK
+      varchar wi_job_id
+      text title
+      text company
+      vector embedding_1536
+      bool is_active
+    }
+    APPLICATIONS {
+      uuid id PK
+      uuid user_id FK
+      uuid job_id FK
+      decimal match_score
+      text cover_letter
+      varchar status
+    }`;
+          const { svg: erdSvg } = await mermaid.render('erd-svg', erdSrc);
+          const erdEl = document.getElementById('erd-diagram');
+          if (erdEl) erdEl.innerHTML = erdSvg;
+        } catch (e) {
+          const erdEl = document.getElementById('erd-diagram');
+          if (erdEl) erdEl.innerHTML = '<span style="color:#888;font-size:12px;">ERD diagram unavailable — see table above for schema.</span>';
+        }
+
+      </script>
+      </section>
+
+      <section class="section" id="s13">
+        <div class="section-meta">15 — CTO Decision Brief</div>
+        <h2>CTO Decision Brief</h2>
+        <p>This section summarises Philled AI at the level a technical decision-maker needs to evaluate: the bets being
+          made, where the real risks are, what the team requires, and the KPIs that signal whether to accelerate, pivot,
+          or stop.</p>
+
+        <h3>Architecture Bets — Confidence Assessment</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Bet</th>
+              <th>Confidence</th>
+              <th>Risk if Wrong</th>
+              <th>Mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>pgvector handles matching at 50k users</td>
+              <td><span class="badge badge-green">High</span></td>
+              <td>Query latency degrades past ~500k jobs</td>
+              <td>IVFFlat index tuned; all vectors tagged with tenantId+userId metadata; migration path to
+                Pinecone/Qdrant is a single repository-layer swap with dataset scoping and privacy filters preserved
+              </td>
+            </tr>
+            <tr>
+              <td>Claude Sonnet quality is sufficient for cover letters users will approve</td>
+              <td><span class="badge badge-green">High</span></td>
+              <td>Low approval rates → low application volume → low perceived value</td>
+              <td>A/B test Sonnet vs GPT-4o on cover letter approval rate in beta</td>
+            </tr>
+            <tr>
+              <td>English voice input handles diverse Australian regional accents reliably</td>
+              <td><span class="badge badge-amber">Medium</span></td>
+              <td>Accent variation (regional AU, South Asian, South-East Asian) causes STT misreads → broken chat turns
+                and user frustration</td>
+              <td>Use Deepgram Nova-2 with English-only config. Run accent stress-test with 20 sample speakers
+                pre-launch. Add a "Did you mean…?" confirmation step for low-confidence transcriptions. Monitor
+                word-error-rate per session in CloudWatch.</td>
+            </tr>
+            <tr>
+              <td>Direct WI database read access is sufficient to power the adapter without an API contract</td>
+              <td><span class="badge badge-green">High</span></td>
+              <td>Schema changes to WI tables break sync queries silently. Read queries could add load to a shared DB
+                without query budgeting.</td>
+              <td>Map only the specific tables and columns needed. Wrap all reads in the WorkInitiativesAdapter so any
+                schema change is a one-file fix. Add read-only DB user with table-level GRANT. Run nightly integration
+                tests against a WI staging snapshot. Set statement_timeout on all adapter queries to prevent runaway
+                reads.</td>
+            </tr>
+            <tr>
+              <td>ECS Fargate + SSE streams reliably through ALB + CloudFront</td>
+              <td><span class="badge badge-green">High</span></td>
+              <td>Dropped connections; broken streaming UX</td>
+              <td>ALB idle timeout set to 120s; CloudFront streaming behaviour enabled; tested in Phase 4 load test</td>
+            </tr>
+            <tr>
+              <td>Australian Privacy Act compliance is achievable without a DPO</td>
+              <td><span class="badge badge-amber">Medium</span></td>
+              <td>Regulatory risk; user trust erosion</td>
+              <td>Engage a privacy consultant for a one-time audit in Phase 4; erasure endpoint built from Day 1</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Build vs Buy</h3>
+        <div class="grid-2">
+          <div>
+            <h4>🔨 Build</h4>
+            <div class="suggestion sug-blue">
+              <div class="sug-title">Matching Algorithm</div>
+              <div class="sug-body">Core IP. Vector pre-filter + structured scoring + LLM re-rank is a defensible moat.
+                Not available off-shelf at this specificity.</div>
+            </div>
+            <div class="suggestion sug-blue">
+              <div class="sug-title">Auth Bridge</div>
+              <div class="sug-body">Tight coupling to WI JWT schema. Must be custom — no third party can bridge this
+                without full access.</div>
+            </div>
+            <div class="suggestion sug-blue">
+              <div class="sug-title">Platform Adapters</div>
+              <div class="sug-body">IPlatformAdapter is the extensibility layer. Build it clean once; it pays dividends
+                when additional job board adapters are added in Phase 3.</div>
+            </div>
+            <div class="suggestion sug-blue">
+              <div class="sug-title">Mode-specific Chat System Prompts</div>
+              <div class="sug-body">Product differentiation. The Mode 3 assessment prompt is product strategy encoded in
+                text — not outsource-able.</div>
+            </div>
+          </div>
+          <div>
+            <h4>🛒 Buy</h4>
+            <div class="suggestion sug-green">
+              <div class="sug-title">LLM APIs — Anthropic + OpenAI</div>
+              <div class="sug-body">No self-hosting. Anthropic Claude Sonnet for quality; Haiku for cost. OpenAI
+                text-embedding-3-large for vectors. Re-evaluate at 10M+ embeddings/month.</div>
+            </div>
+            <div class="suggestion sug-green">
+              <div class="sug-title">Payments — Airwallex</div>
+              <div class="sug-body">AUD-native, subscription lifecycle, webhook-driven. Don't build billing
+                infrastructure.</div>
+            </div>
+            <div class="suggestion sug-green">
+              <div class="sug-title">Email — AWS SES</div>
+              <div class="sug-body">Daily digests, outcome notifications. SES at $0.10/1k emails is commoditised. Don't
+                build.</div>
+            </div>
+            <div class="suggestion sug-green">
+              <div class="sug-title">Vector Search (future) — Pinecone / Qdrant</div>
+              <div class="sug-body">Start with pgvector (good enough to 500k+ jobs). If scale demands it, migrate to a
+                dedicated vector store. The vector repository is behind an interface — migration is a single-file swap.
+                <strong>Dataset scoping and privacy:</strong> every vector is tagged with
+                <code>{ tenantId, userId, dataClass }</code> metadata at write time. Queries filter by
+                <code>tenantId</code> before ANN search — user A can never surface user B's vectors. Pinecone namespaces
+                map to tenants; Qdrant payload filters achieve the same. A privacy middleware layer validates the
+                calling user's JWT scope before any vector read or write is allowed.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Team Requirements</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Phase</th>
+              <th>Commitment</th>
+              <th>Key Responsibilities</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Technical Lead (Sheraz)</td>
+              <td>All</td>
+              <td>~50%</td>
+              <td>Architecture decisions, auth bridge, adapter contract, AI pipeline design, code review</td>
+            </tr>
+            <tr>
+              <td>Full-stack Engineer 1 (Muhammad Zubair)</td>
+              <td>Phase 1–4</td>
+              <td>Full-time</td>
+              <td>Next.js frontend, widget embed, chat UI, streaming client, onboarding flow</td>
+            </tr>
+            <tr>
+              <td>Full-stack Engineer 2 (Shaheer/Bilal/ As per availability)</td>
+              <td>Phase 2–4</td>
+              <td>Full-time</td>
+              <td>API services, matching engine, embedding pipeline, SQS workers, application submission</td>
+            </tr>
+            <tr>
+              <td>DevOps (Sheraz/Shaheer)</td>
+              <td>Phase 0, 4</td>
+              <td>2 weeks × 2</td>
+              <td>AWS baseline (VPC, RDS, ECS, CI/CD), load test setup, multi-AZ cutover</td>
+            </tr>
+            <tr>
+              <td>Privacy Validation and Review (as needed)</td>
+              <td>Phase 4</td>
+              <td>1 week</td>
+              <td>Australian Privacy Act audit; erasure flow review; consent language sign-off</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Key Performance Indicators</h3>
+        <div class="grid-2">
+          <div>
+            <h4>Product KPIs (user-facing)</h4>
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Target (90-day post-GA)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cover letter approval rate (Mode 1)</td>
+                  <td>&gt; 65%</td>
+                </tr>
+                <tr>
+                  <td>Mode 2 daily active rate</td>
+                  <td>&gt; 40% of Mode 2 subscribers open digest</td>
+                </tr>
+                <tr>
+                  <td>Mode 3 assessment completion rate</td>
+                  <td>&gt; 70% complete all 15 turns</td>
+                </tr>
+                <tr>
+                  <td>Application-to-shortlist conversion</td>
+                  <td>&gt; 8% (vs platform baseline)</td>
+                </tr>
+                <tr>
+                  <td>Free → Pro upgrade rate</td>
+                  <td>&gt; 7% within 30 days of sign-up</td>
+                </tr>
+                <tr>
+                  <td>Churn rate (monthly)</td>
+                  <td>&lt; 5%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- <div>
+            <h4>Technical KPIs (platform health)</h4>
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Target</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Chat response time to first token</td>
+                  <td>&lt; 800ms p95</td>
+                </tr>
+                <tr>
+                  <td>Match pipeline latency (end-to-end)</td>
+                  <td>&lt; 4s p95</td>
+                </tr>
+                <tr>
+                  <td>API error rate</td>
+                  <td>&lt; 0.5%</td>
+                </tr>
+                <tr>
+                  <td>Load test: 500 concurrent users</td>
+                  <td>&lt; 3s p95 response</td>
+                </tr>
+                <tr>
+                  <td>Embedding freshness (job sync lag)</td>
+                  <td>&lt; 15 minutes</td>
+                </tr>
+                <tr>
+                  <td>LLM API cost per active user/month</td>
+                  <td>&lt; AUD $2.50</td>
+                </tr>
+              </tbody>
+            </table>
+          </div> -->
+        </div>
+
+
+        <h3>The Honest Risk Register</h3>
+        <div class="suggestion sug-amber">
+          <div class="sug-title">⚠ Complex Database Relational dependency</div>
+          <div class="sug-body">The entire platform depends on WorkInitiatives' Database relational schema to be
+            reliable,
+            versioned, and accessible. Otherwise we will have to configure the adapter to have to dependencies which may
+            cause delays.</div>
+        </div>
+        <div class="suggestion sug-amber">
+          <div class="sug-title">⚠ LLM cost at scale</div>
+          <div class="sug-body">Sonnet at $3/MTok input, $15/MTok output. Add spend alerts at 80% of LLM budget in
+            CloudWatch.
+          </div>
+        </div>
+        <div class="suggestion sug-red" style="border-left-color:#ef4444;background:#fff5f5">
+          <div class="sug-title">🔴 Cover letter quality is the product</div>
+          <div class="sug-body">AI-generated cover letters can not be generic, we need a dataset of cover letters
+            for multiple industries and to tweak the model. Otherwise, users get rejected at scale. This is the
+            highest-stakes product quality risk. Spend disproportionate prompt engineering effort here before launch.
+            Track approval rate and rejection feedback obsessively.</div>
+        </div>
+
+      </section>
+
+      <section class="section" id="s15">
+        <div class="section-meta">16 — Post-Launch: Admin &amp; Analytics</div>
+        <h2>Admin Panel — Minimum Viable Items</h2>
+        <p>An internal control plane for the Philled AI team. Built lean inside the same Next.js app under
+          <code>/admin/*</code> behind an admin JWT middleware guard. Ship the must-haves at launch, extend
+          post-traction.
+        </p>
+
+        <div class="alert alert-info">Admin users are created manually — no self-signup. All destructive actions require
+          a two-step confirmation and write to an immutable audit log. Application-level metrics are stored in an
+          append-only <code>analytics_events</code> table queried directly by the panel.</div>
+
+        <h3>Must Have (Post Launch)</h3>
+        <div class="grid-2">
+          <div>
+            <div class="suggestion sug-red" style="border-left-color:#ef4444;background:#fff5f5;">
+              <div class="sug-title">User Lookup &amp; Management</div>
+              <div class="sug-body">Search by email or user ID. View plan tier, active mode, onboarding status, last
+                seen, and embedding freshness. Actions: manually change plan, force-reset a session, suspend an account.
+                Essential for any support escalation.</div>
+            </div>
+            <div class="suggestion sug-red" style="border-left-color:#ef4444;background:#fff5f5;">
+              <div class="sug-title">Application Log</div>
+              <div class="sug-body">All applications across all users. Columns: user, job title, mode, match score,
+                cover letter model used, submission timestamp, outcome status. Filterable by date range, mode, and plan.
+                CSV export. The ground truth of what the system is actually doing.</div>
+            </div>
+            <div class="suggestion sug-red" style="border-left-color:#ef4444;background:#fff5f5;">
+              <div class="sug-title">LLM Cost Monitor</div>
+              <div class="sug-body">Rolling spend per model — Sonnet (chat + re-rank), Haiku (cover letters), and OpenAI
+                embeddings. Daily, weekly, and monthly views. Cost per active user. Alert threshold at 80% of monthly
+                budget. The single most important operational number — overspend here is silent until the invoice
+                arrives.</div>
+            </div>
+            <div class="suggestion sug-red" style="border-left-color:#ef4444;background:#fff5f5;">
+              <div class="sug-title">Data Erasure Console</div>
+              <div class="sug-body">Hard-delete all Philled AI data for a user on demand: profile, embeddings, chat
+                sessions, applications, cover letters. Two-step confirm. Generates a timestamped erasure receipt.
+                Required from Day 1 for Australian Privacy Act compliance.</div>
+            </div>
+          </div>
+          <div>
+            <div class="suggestion sug-red" style="border-left-color:#ef4444;background:#fff5f5;">
+              <div class="sug-title">Error &amp; Failure Log</div>
+              <div class="sug-body">Failed application submissions, embedding job failures, chat session errors, SQS
+                dead-letter queue depth, and webhook delivery failures. Severity-tagged. Linked to Sentry. Lets the team
+                diagnose incidents without SSH access to production.</div>
+            </div>
+            <div class="suggestion sug-red" style="border-left-color:#ef4444;background:#fff5f5;">
+              <div class="sug-title">Job Sync Health</div>
+              <div class="sug-body">Last successful sync timestamp from the WI database per table. Total jobs synced vs
+                embedded. Embedding queue backlog. Staleness flag for jobs not re-embedded in 7+ days. If this breaks,
+                the matching engine silently degrades — this panel catches it first.</div>
+            </div>
+            <div class="suggestion sug-red" style="border-left-color:#ef4444;background:#fff5f5;">
+              <div class="sug-title">Plan &amp; Feature Flag Control</div>
+              <div class="sug-body">Toggle mode access and application limits per plan tier without a code deploy. One
+                config flag change activates or restricts a feature for all users on that tier. This is how pricing
+                experiments happen — flip a flag, watch the data, iterate.</div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Good To Have - Post-Launch</h3>
+        <div class="grid-2">
+          <div>
+            <div class="suggestion sug-blue">
+              <div class="sug-title">Cover Letter Quality Metrics</div>
+              <div class="sug-body">Approval rate by mode and industry. Edit distance between AI draft and final
+                approved version — a high edit distance signals poor prompt quality. The most direct feedback signal on
+                the core product.</div>
+            </div>
+            <div class="suggestion sug-blue">
+              <div class="sug-title">Match Score Distribution</div>
+              <div class="sug-body">Histogram of match scores across all pairings. Approval rate per score band — if
+                90%+ scores are being rejected, the matching is miscalibrated. Re-rank delta: how much does the LLM
+                Phase 3 re-order Phase 2 rankings? Surfaces tuning opportunities.</div>
+            </div>
+            <div class="suggestion sug-blue">
+              <div class="sug-title">Onboarding &amp; Mode Funnel</div>
+              <div class="sug-body">Widget open → auth → onboarding start → mode selected → first application. Drop-off
+                rate at each step per mode. Mode 3 assessment completion rate. Time-to-first-application. Tells you
+                exactly where users are abandoning before they get value.</div>
+            </div>
+          </div>
+          <div>
+            <div class="suggestion sug-blue">
+              <div class="sug-title">Outcome Funnel</div>
+              <div class="sug-body">Applications submitted → employer viewed → response → interview → hired. Tracked per
+                cohort (mode, plan, industry). Correlation between match score and employer response rate. This data
+                eventually feeds back as a label signal to improve matching weights.</div>
+            </div>
+            <div class="suggestion sug-blue">
+              <div class="sug-title">Revenue Dashboard</div>
+              <div class="sug-body">MRR, plan distribution across tiers, upgrade and downgrade events, churn rate.
+                Airwallex webhook events piped into the <code>analytics_events</code> table. What triggered upgrades —
+                hitting the application limit? A specific notification? Answers this.</div>
+            </div>
+            <div class="suggestion sug-blue">
+              <div class="sug-title">Audit Log</div>
+              <div class="sug-body">Immutable record of every admin action: erasures triggered, plan changes, flag
+                toggles, session resets. Admin user ID and timestamp on every row. Append-only table — admin role has no
+                DELETE permission on it. Required for compliance and accountability as the team grows.</div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Could Have - Later - When Scaling</h3>
+        <div class="grid-2">
+          <div>
+            <div class="suggestion sug-green">
+              <div class="sug-title">Prompt A/B Test Runner</div>
+              <div class="sug-body">Run cover letter prompt variants across user cohorts. Track approval rate, token
+                cost, and latency per variant. Ships better AI quality without a redeployment — just a new prompt config
+                and a flag assignment.</div>
+            </div>
+            <div class="suggestion sug-green">
+              <div class="sug-title">Matching Weight Tuner</div>
+              <div class="sug-body">Visual controls for Phase 2 scoring weights. Save named weight configs, compare
+                outcome metrics across experiments. Removes the need to redeploy code when recalibrating the algorithm
+                from outcome data.</div>
+            </div>
+          </div>
+          <div>
+            <div class="suggestion sug-green">
+              <div class="sug-title">User Segment Explorer</div>
+              <div class="sug-body">Slice users by mode, plan, industry, location, and cohort date. View retention and
+                engagement per segment. Enables targeted re-engagement — e.g. "Mode 2 users who haven't opened the
+                digest in 7 days" as an SES campaign trigger.</div>
+            </div>
+            <div class="suggestion sug-green">
+              <div class="sug-title">Multi-Tenant Scoped Admin (White Label)</div>
+              <div class="sug-body">When white-label tenants are live, tenant admins get a scoped view — their users,
+                their costs, their applications only. Platform superadmin sees across all tenants. Enforced via
+                tenant-scoped JWT role claim.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const links = document.querySelectorAll('.toc-link');
+      const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href')));
+      function onScroll() {
+        let current = sections[0];
+        sections.forEach(s => { if (s && window.scrollY >= s.offsetTop - 120) current = s; });
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current?.id));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+
+</html>
